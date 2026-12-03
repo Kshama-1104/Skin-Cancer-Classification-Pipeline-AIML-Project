@@ -1,0 +1,44 @@
+name: Research Reproducibility Issue
+description: Report a discrepancy, missing artifact, or reproducibility gap in an experiment notebook or reported metric.
+title: "[Reproducibility]: "
+labels: ["reproducibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help improve scientific reproducibility by reporting exact notebook/script paths and observed discrepancies.
+  - type: input
+    id: target-experiment
+    attributes:
+      label: Experiment Directory or Notebook Path
+      placeholder: VIT/vit-96.06%/vit.ipynb
+    validations:
+      required: true
+  - type: dropdown
+    id: issue-category
+    attributes:
+      label: Discrepancy Type
+      options:
+        - Missing notebook / checkpoint / dataset mapping
+        - Metric mismatch between docs and notebook output
+        - Split / seed / preprocessing ambiguity
+        - Dependency version incompatibility
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Observed Discrepancy & Expected Clarification
+      description: Provide exact line numbers, cell outputs, or log traces.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment Details
+      placeholder: |
+        - Runtime: Google Colab / Local Windows / Linux
+        - Python:
+        - PyTorch / TensorFlow / timm:
+    validations:
+      required: true

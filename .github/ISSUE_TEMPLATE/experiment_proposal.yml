@@ -1,0 +1,41 @@
+name: New Experiment Proposal
+description: Propose a new deep learning architecture, ablation study, or enhancement experiment.
+title: "[Experiment]: "
+labels: ["research", "experiment"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose a new reproducible experiment aligned with the repository's research protocols.
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Research Question & Hypothesis
+      description: What scientific question or ablation does this experiment test?
+    validations:
+      required: true
+  - type: dropdown
+    id: protocol
+    attributes:
+      label: Target Dataset Protocol
+      options:
+        - Protocol A1 — Binary (3,297 images, 2,637/660 split)
+        - Protocol A2 — Binary (3,297 images, 2,307/990 split)
+        - Protocol B — 14-Class (36,656 images, 29,322/7,334 split)
+        - New / External Benchmark (specify below)
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Proposed Architecture, Preprocessing & Training Setup
+      description: Backbone, attention/enhancement modules, optimizer, loss, scheduler, and seed.
+    validations:
+      required: true
+  - type: textarea
+    id: evaluation
+    attributes:
+      label: Evaluation Plan & Baselines
+      description: Which existing runs will this be compared against, and which metrics will be reported?
+    validations:
+      required: true

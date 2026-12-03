@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation Hub
+    url: https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/blob/main/docs/README.md
+    about: Browse architecture, research protocols, reproducibility, and inference guides.
+  - name: Security Policy
+    url: https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/blob/main/SECURITY.md
+    about: Do not open public issues for security vulnerabilities; review private reporting instructions.
