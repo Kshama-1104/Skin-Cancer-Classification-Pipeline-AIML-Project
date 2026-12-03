@@ -1,0 +1,28 @@
+name: Feature Request
+description: Propose a new research experiment, explainability tool, or deployment improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest an improvement or research extension for this repository.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What would you like to add or improve?
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation & Research Context
+      description: Why is this useful for dermatological imaging research or reproducibility?
+    validations:
+      required: true
+  - type: textarea
+    id: implementation
+    attributes:
+      label: Proposed Implementation / Affected Components
+      description: Which directories or pipelines would this touch?
