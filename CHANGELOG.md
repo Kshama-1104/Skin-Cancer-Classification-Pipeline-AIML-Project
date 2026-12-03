@@ -9,7 +9,9 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ### Added
-- Created structured modular documentation hub under [docs/](docs/README.md) (`21` focused guides covering system architecture, pipeline workflow, model architectures, hybrid HPO, methodology, dataset protocols, experimental results, publications, patent status, installation, training, evaluation, inference, reproducibility, coding standards, testing, and troubleshooting).
+- Committed root [LICENSE](LICENSE) under the **Apache License, Version 2.0** (`Copyright 2025-2026 Kshama Mishra`).
+- Added unified root [requirements.txt](requirements.txt) for research, repository validation, and inference dependencies.
+- Created structured modular documentation hub under [docs/](docs/README.md) (`22` focused guides covering system architecture, pipeline workflow, model architectures, hybrid HPO, methodology, dataset protocols, experimental results, publications, patent status, installation, training, evaluation, inference, reproducibility, coding standards, testing, releases, and troubleshooting).
 - Added [scripts/validate_repo.py](scripts/validate_repo.py) and [.github/workflows/ci.yml](.github/workflows/ci.yml) for automated Markdown link/anchor, Mermaid diagram, YAML syntax, and Python compilation (`py_compile`) checks.
 - Configured GitHub release automation and contributor templates: [.github/release.yml](.github/release.yml), [.github/RELEASE_TEMPLATE.md](.github/RELEASE_TEMPLATE.md), [.github/workflows/release.yml](.github/workflows/release.yml), [.github/ISSUE_TEMPLATE/config.yml](.github/ISSUE_TEMPLATE/config.yml), [.github/ISSUE_TEMPLATE/experiment_proposal.yml](.github/ISSUE_TEMPLATE/experiment_proposal.yml), and [.github/ISSUE_TEMPLATE/reproducibility_issue.yml](.github/ISSUE_TEMPLATE/reproducibility_issue.yml).
 - Implemented local inference and deployment utilities in [skin cancer deploy web page/](skin%20cancer%20deploy%20web%20page): TorchScript model exporter ([export_to_torchscript.py](skin%20cancer%20deploy%20web%20page/export_to_torchscript.py)), core Flask REST server ([server.py](skin%20cancer%20deploy%20web%20page/server.py)), HTML/JS interface ([static/index.html](skin%20cancer%20deploy%20web%20page/static/index.html)), and four `timm` `vit_base_patch16_224` Flask variants (`d1/`, `d2/`, `d5/`, `df/`).
@@ -18,11 +20,13 @@ All notable changes to this project are documented here.
 - Committed two model checkpoints: [best_mobilenetv3large_model.keras](5%20models%20with%204%20optimizers/MobileNetV3Large-SGD/best_mobilenetv3large_model.keras) (`21.1 MB`) and [final_vit_pytorch.pt](VIT/vit-87.88%25/final_vit_pytorch.pt) (`12.5 MB`, `mobilenet_v3_large` `state_dict`).
 
 ### Changed
-- Rebuilt [README.md](README.md) with verified validation-split summaries across all 78 experiment files, dataset protocol separation (`Protocol A1`, `Protocol A2`, `Protocol B`), authentic `VIT/vit-97.70%/` confusion matrix and ROC plots, and direct links into `docs/`.
+- Harmonized dependency bounds (`numpy>=1.24.0,<2.0` / `<1.28.0`) across [requirements.txt](requirements.txt) and `skin cancer deploy web page/{,d1,d2,d5,df}/requirements.txt`.
+- Rebuilt [README.md](README.md) with verified validation-split summaries across all 78 experiment files, dataset protocol separation (`Protocol A1`, `Protocol A2`, `Protocol B`), authentic `VIT/vit-97.70%/` confusion matrix and ROC plots, release governance links, and Apache-2.0 license notice.
 - Expanded [CONTRIBUTING.md](CONTRIBUTING.md) with language policy, research-integrity safeguards, notebook/checkpoint standards, direct-to-`main` workflow rules, and four contribution summary templates.
 - Expanded [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) with protocol tracking, validation outputs, research-integrity checks, and security review prompts.
 
 ### Fixed
+- Added `--preset mobilenet_v3_large_256` and safe `weights_only=True` fallback in [export_to_torchscript.py](skin%20cancer%20deploy%20web%20page/export_to_torchscript.py) to match [VIT/vit-87.88%/final_vit_pytorch.pt](VIT/vit-87.88%25/final_vit_pytorch.pt).
 - Corrected relative path depth in [docs/architecture/system-architecture.md](docs/architecture/system-architecture.md) and GitHub-style heading anchor slugification in [scripts/validate_repo.py](scripts/validate_repo.py).
 
 ### Research

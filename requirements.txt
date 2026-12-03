@@ -1,0 +1,28 @@
+# Root research, validation, and local inference dependencies
+# For isolated deployment environments, prefer the dedicated requirements files under:
+#   - skin cancer deploy web page/requirements.txt (TorchScript server + exporter)
+#   - skin cancer deploy web page/d1/requirements.txt (timm ViT Flask app)
+#   - skin cancer deploy web page/df/requirements.txt (timm ViT Flask app + gdown/hf_hub)
+
+# --- Deep Learning & Vision Backbones ---
+torch>=2.1.0
+torchvision>=0.16.0
+timm>=0.9.12
+tensorflow>=2.16.0
+
+# --- Numerics & Image Processing ---
+numpy>=1.24.0,<2.0
+pillow>=10.0.0
+opencv-python-headless>=4.8.0
+scikit-image>=0.21.0
+
+# --- Evaluation & Visualization ---
+scikit-learn>=1.3.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+tqdm>=4.66.0
+
+# --- Inference Server & Repository Validation ---
+Flask>=3.0.0
+flask-cors>=4.0.0
+PyYAML>=6.0

@@ -23,5 +23,6 @@ The experimental program investigates automated skin lesion classification acros
 ## Evaluation Protocol & Reporting Discipline
 
 - **Validation-Split Evaluation:** Every executed notebook evaluates its final or best-checkpoint model on the `val` split (`660` or `990` samples for binary; `7,334` samples for 14-class). **No separate held-out test set** is used in the current notebooks.
+- **Release Readiness Effect:** Because checkpoint selection and final metric reporting share the same validation split, reported accuracies should be interpreted strictly as **validation benchmarks**, not unbiased held-out clinical generalization estimates. Any clinical or deployment claim requires an external held-out test cohort (planned for future releases such as `v1.3.0`).
 - **Metrics Collected:** Validation accuracy (`accuracy_score`), per-class precision/recall/F1 (`classification_report`), confusion matrices, Binary ROC-AUC (TF/Keras fine-tuning notebooks) or Macro One-vs-Rest ROC-AUC (`roc_auc_score` in PyTorch notebooks).
 - **Non-Mixing Rule:** Results from `80/20` (`660` val) vs. `70/30` (`990` val) splits, `d.zip` vs. `edited.zip` inputs, and binary (`2`-class) vs. `n.zip` (`14`-class) tasks are reported in separate tables and never combined into a single aggregate score.

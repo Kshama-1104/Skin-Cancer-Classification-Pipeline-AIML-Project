@@ -8,9 +8,9 @@ This guide documents real issues observed in repository logs and audit checks, a
 - **Cause:** `MODEL_PATH` points to a PyTorch `state_dict` (`OrderedDict`) instead of a TorchScript `.pt` archive or full `nn.Module`.
 - **Fix:** Export the `state_dict` using [export_to_torchscript.py](../../skin%20cancer%20deploy%20web%20page/export_to_torchscript.py) first, then pass `MODEL_PATH=model_scripted.pt` to `server.py`.
 
-## 2. Exporting `VIT/vit-87.88%/final_vit_pytorch.pt` Fails Key Matching
+## 2. Exporting `VIT/vit-87.88%/final_vit_pytorch.pt` Fails With `--preset mobilenet_v3_large`
 - **Cause:** Despite its filename and `VIT/` directory location, `final_vit_pytorch.pt` is a `torchvision.models.mobilenet_v3_large` `state_dict` with a custom `256`-unit hidden classifier layer (`classifier.0` and `classifier.3`), not `vit_b_16` or standard `--preset mobilenet_v3_large`.
-- **Fix:** Implement `build_model(num_classes=2)` inside `export_to_torchscript.py` matching the sequential classifier head defined in [VIT/vit-87.88%/vit.ipynb](../../VIT/vit-87.88%25/vit.ipynb).
+- **Fix:** Pass `--preset mobilenet_v3_large_256` to [export_to_torchscript.py](../../skin%20cancer%20deploy%20web%20page/export_to_torchscript.py), which constructs the matching head from [VIT/vit-87.88%/vit.ipynb](../../VIT/vit-87.88%25/vit.ipynb).
 
 ## 3. `Could not deserialize class 'Functional'` When Loading `.keras` Models
 - **Observed in:** [prediction_result.txt](../../skin%20cancer%20checker/prediction_result.txt) and [result.txt](../../skin%20cancer%20checker/result.txt).

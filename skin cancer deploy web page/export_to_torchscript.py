@@ -27,6 +27,14 @@ def build_model(num_classes: int) -> torch.nn.Module:
     raise NotImplementedError("Provide a model or use --preset.")
 
 
+def safe_torch_load(checkpoint_path: str):
+    """Load a PyTorch checkpoint using weights_only=True when supported."""
+    try:
+        return torch.load(checkpoint_path, map_location=torch.device("cpu"), weights_only=True)
+    except TypeError:
+        return torch.load(checkpoint_path, map_location=torch.device("cpu"))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", required=True, help="Path to state_dict .pt or checkpoint")
@@ -37,11 +45,11 @@ def main() -> None:
         "--preset",
         choices=[
             "resnet18", "resnet34", "resnet50",
-            "mobilenet_v3_small", "mobilenet_v3_large",
+            "mobilenet_v3_small", "mobilenet_v3_large", "mobilenet_v3_large_256",
             "efficientnet_b0", "efficientnet_b1",
             "vit_b_16", "vit_b_32", "vit_l_16", "vit_l_32"
         ],
-        help="Optional: build a common torchvision backbone automatically",
+        help="Optional: build a common torchvision backbone automatically (use mobilenet_v3_large_256 for VIT/vit-87.88%/final_vit_pytorch.pt)",
     )
     args = parser.parse_args()
 
@@ -50,6 +58,17 @@ def main() -> None:
             backbone = getattr(models, args.preset)(weights=None)
             in_features = backbone.fc.in_features
             backbone.fc = torch.nn.Linear(in_features, args.num_classes)
+            model = backbone
+        elif args.preset == "mobilenet_v3_large_256":
+            # Matches the custom classifier head in VIT/vit-87.88%/vit.ipynb (final_vit_pytorch.pt)
+            backbone = models.mobilenet_v3_large(weights=None)
+            in_features = backbone.classifier[0].in_features
+            backbone.classifier = torch.nn.Sequential(
+                torch.nn.Linear(in_features, 256),
+                torch.nn.Hardswish(),
+                torch.nn.Dropout(p=0.2),
+                torch.nn.Linear(256, args.num_classes),
+            )
             model = backbone
         elif args.preset.startswith("mobilenet_v3"):
             backbone = getattr(models, args.preset)(weights=None)
@@ -77,7 +96,7 @@ def main() -> None:
             raise ValueError(f"Unsupported preset: {args.preset}")
     else:
         model = build_model(num_classes=args.num_classes)
-    state = torch.load(args.checkpoint, map_location=torch.device("cpu"))
+    state = safe_torch_load(args.checkpoint)
     if isinstance(state, dict) and "state_dict" in state and isinstance(state["state_dict"], dict):
         state = state["state_dict"]
     model.load_state_dict(state, strict=True)
@@ -91,5 +110,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
 

@@ -13,10 +13,14 @@ cd "skin cancer deploy web page"
 python export_to_torchscript.py --checkpoint model.pt --out model_scripted.pt --image-size 224 --num-classes 2 --preset vit_b_16
 ```
 
-**Supported `--preset` values:** `resnet18`, `resnet34`, `resnet50`, `mobilenet_v3_small`, `mobilenet_v3_large`, `efficientnet_b0`, `efficientnet_b1`, `vit_b_16`, `vit_b_32`, `vit_l_16`, `vit_l_32`.
+**Supported `--preset` values:** `resnet18`, `resnet34`, `resnet50`, `mobilenet_v3_small`, `mobilenet_v3_large`, `mobilenet_v3_large_256`, `efficientnet_b0`, `efficientnet_b1`, `vit_b_16`, `vit_b_32`, `vit_l_16`, `vit_l_32`.
 
-> **Important Note on Committed Weight `VIT/vit-87.88%/final_vit_pytorch.pt`:**  
-> Despite its filename, `final_vit_pytorch.pt` is a `state_dict` for `torchvision.models.mobilenet_v3_large` with a customized 2-layer head (`Linear(960, 256) -> Hardswish/ReLU -> Dropout(0.2) -> Linear(256, 2)`). Passing `--preset mobilenet_v3_large` will fail `strict=True` key matching; to export this specific checkpoint, implement `build_model(num_classes)` inside `export_to_torchscript.py` to match the head in [VIT/vit-87.88%/vit.ipynb](../../VIT/vit-87.88%25/vit.ipynb).
+> **Exporting Committed Weight `VIT/vit-87.88%/final_vit_pytorch.pt`:**  
+> Despite its filename, `final_vit_pytorch.pt` is a `state_dict` for `torchvision.models.mobilenet_v3_large` with a customized 2-layer head (`Linear(960, 256) -> Hardswish -> Dropout(0.2) -> Linear(256, 2)`), matching [VIT/vit-87.88%/vit.ipynb](../../VIT/vit-87.88%25/vit.ipynb). Use `--preset mobilenet_v3_large_256` to export it cleanly:
+> ```bash
+> cd "skin cancer deploy web page"
+> python export_to_torchscript.py --checkpoint ../VIT/vit-87.88%/final_vit_pytorch.pt --out model_scripted.pt --image-size 224 --num-classes 2 --preset mobilenet_v3_large_256
+> ```
 
 ---
 

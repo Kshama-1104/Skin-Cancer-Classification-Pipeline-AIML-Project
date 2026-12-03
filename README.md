@@ -13,7 +13,7 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white&labelColor=black)](docs/guides/installation.md)
 [![Documentation](https://img.shields.io/badge/Docs-docs%2FREADME.md-369eff?style=flat-square&logo=readthedocs&logoColor=white&labelColor=black)](docs/README.md)
 [![Validation CI](https://img.shields.io/github/actions/workflow/status/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/ci.yml?branch=main&style=flat-square&label=CI&labelColor=black)](.github/workflows/ci.yml)
-[![License Status](https://img.shields.io/badge/License-Not%20Specified-lightgrey?style=flat-square&labelColor=black)](#license)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-369eff?style=flat-square&labelColor=black)](LICENSE)
 
 [Documentation Hub](docs/README.md) · [Experimental Results](docs/research/experimental-results.md) · [Reproducibility Guide](docs/guides/reproducibility.md) · [Inference Guide](docs/guides/inference.md) · [Publications](docs/research/publications.md)
 
@@ -229,8 +229,8 @@ Activate the environment (`.\.venv\Scripts\Activate.ps1` on Windows PowerShell o
 # Local TorchScript inference & Flask server
 pip install -r "skin cancer deploy web page/requirements.txt"
 
-# Full research notebook dependencies
-pip install torch torchvision timm tensorflow opencv-python-headless scikit-image scikit-learn matplotlib seaborn pillow tqdm jupyter
+# Full research, validation, and inference environment
+pip install -r requirements.txt
 ```
 
 See [docs/guides/installation.md](docs/guides/installation.md) for variant requirements and TensorFlow version notes.
@@ -382,4 +382,4 @@ Please review [SECURITY.md](SECURITY.md) for PyTorch checkpoint deserialization 
 
 ## License
 
-No `LICENSE` file is currently committed in this repository (although an earlier README version referenced the MIT License). Until an explicit `LICENSE` file is added by the repository owner, all rights remain reserved by the author/copyright holder.
+Licensed under the **[Apache License, Version 2.0](LICENSE)** (`Copyright 2025-2026 Kshama Mishra`), which includes an express copyright and patent license for original source code, documentation, and compatible repository artifacts. External third-party datasets remain subject to their respective upstream terms and privacy restrictions.

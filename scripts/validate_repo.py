@@ -141,11 +141,42 @@ def validate_python() -> tuple[int, list[str]]:
     return len(py_files), errors
 
 
+def validate_requirements() -> tuple[int, list[str]]:
+    """Verify presence and consistency of root and deployment requirements files."""
+    req_files = sorted(ROOT.glob("requirements.txt")) + sorted(
+        (ROOT / "skin cancer deploy web page").rglob("requirements.txt")
+    )
+    errors: list[str] = []
+    if not (ROOT / "LICENSE").exists():
+        errors.append("Root LICENSE file is missing.")
+    if not (ROOT / "requirements.txt").exists():
+        errors.append("Root requirements.txt file is missing.")
+
+    for req_path in req_files:
+        rel = req_path.relative_to(ROOT).as_posix()
+        lines = req_path.read_text(encoding="utf-8").splitlines()
+        packages = [
+            ln.strip() for ln in lines
+            if ln.strip() and not ln.strip().startswith("#")
+        ]
+        if not packages:
+            errors.append(f"{rel}: no package entries found")
+            continue
+        if rel.startswith("skin cancer deploy web page/") and any(
+            pkg.lower().startswith("torch") for pkg in packages
+        ):
+            if not any(pkg.lower().startswith("numpy") for pkg in packages):
+                errors.append(f"{rel}: missing explicit numpy constraint alongside torch")
+
+    return len(req_files), errors
+
+
 def main() -> int:
     md_files = collect_markdown_files()
     links_checked, md_errors, mermaid_checked = validate_markdown_and_mermaid(md_files)
     yml_count, yml_errors, yaml_ran = validate_yaml()
     py_count, py_errors = validate_python()
+    req_count, req_errors = validate_requirements()
 
     print(f"Markdown files checked: {len(md_files)} | Links checked: {links_checked} | Mermaid blocks: {mermaid_checked}")
     if yaml_ran:
@@ -153,8 +184,9 @@ def main() -> int:
     else:
         print(f"YAML files found: {yml_count} (skipped: PyYAML not installed)")
     print(f"Python files syntax-checked: {py_count}")
+    print(f"Requirements files checked: {req_count}")
 
-    all_errors = md_errors + yml_errors + py_errors
+    all_errors = md_errors + yml_errors + py_errors + req_errors
     if all_errors:
         print("\nValidation failures:")
         for err in all_errors:
