@@ -1,0 +1,50 @@
+# Project Structure
+
+This repository preserves all historical experiment directories intact so existing notebook paths, plots, and checkpoints remain traceable.
+
+```text
+Skin-Cancer-Classification-Pipeline-AIML-Project/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.yml               # Bug report form
+│   │   ├── config.yml                   # Issue template chooser settings
+│   │   ├── experiment_proposal.yml      # New research experiment proposal form
+│   │   ├── feature_request.yml          # Feature request form
+│   │   └── reproducibility_issue.yml    # Research reproducibility issue form
+│   ├── workflows/
+│   │   └── ci.yml                       # Lightweight Python, YAML, & link validation CI
+│   └── PULL_REQUEST_TEMPLATE.md         # Contributor PR checklist
+├── .gitignore
+├── CHANGELOG.md                         # Release & repository milestone log
+├── CODE_OF_CONDUCT.md                   # Contributor Covenant v2.1
+├── CONTRIBUTING.md                      # Research integrity & contributor guide
+├── README.md                            # Primary project landing page
+├── SECURITY.md                          # Security & clinical disclaimer policy
+├── docs/                                # Modular technical & research documentation
+│   ├── README.md
+│   ├── architecture/                    # System, pipeline, model, & hybrid HPO docs
+│   ├── development/                     # Structure, standards, testing, troubleshooting
+│   ├── guides/                          # Install, dataset, train, eval, inference, repro
+│   └── research/                        # Methodology, protocols, results, papers, patent
+├── scripts/
+│   └── validate_repo.py                 # Lightweight repo validator (CI & local)
+├── assets/                              # SVG visual assets
+├── 37k dataset train models/            # 6 ViT-B/16 experiments on 36,656-image, 14-class corpus
+├── 5 model with finetune/               # 5 TF/Keras fine-tuning notebooks (MixUp + AdamW)
+├── 5 model with finetune early stopage/ # 5 TF/Keras fine-tuning notebooks + EarlyStopping
+├── 5 models with 4 optimizers/          # 20 notebooks (5 CNNs x 4 optimizers) + .keras checkpoint
+├── 6 models normal training/            # 6 baseline TF/Keras CNN notebooks
+├── CBAM and other/                      # ResNet50+CBAM, ViT+CBAMTokens, Swin+AMP, DermaViT224
+├── VIT/                                 # 22 ViT/MobileNet experimental dirs (87.42%–97.70%)
+├── skin cancer checker/                 # Legacy local Keras CLI scripts, logs, sample PNGs
+├── skin cancer deploy web page/         # Flask server, TorchScript exporter, d1/d2/d5/df apps
+├── skin cancer metaheriquest/           # Hybrid PSO+GWO+WOA+GA+HHO HPO & split_dataset.py
+└── used dataset/                        # Placeholder directory for local raw datasets
+```
+
+---
+
+## Directory Preservation Policy
+
+- Do **not** rename or reorganize the historical experiment folders (`37k dataset train models/`, `5 models with 4 optimizers/`, `CBAM and other/`, `VIT/`, etc.) unless executing an explicitly approved refactoring milestone, as external links and experiment citations depend on these paths.
+- Place any new standalone Python utilities under `scripts/` or dedicated feature modules rather than scattering one-off scripts inside experiment folders.
