@@ -12,8 +12,11 @@ Skin-Cancer-Classification-Pipeline-AIML-Project/
 │   │   ├── feature_request.yml          # Feature request form
 │   │   └── reproducibility_issue.yml    # Research reproducibility issue form
 │   ├── workflows/
-│   │   └── ci.yml                       # Lightweight Python, YAML, & link validation CI
-│   └── PULL_REQUEST_TEMPLATE.md         # Contributor PR checklist
+│   │   ├── ci.yml                       # Lightweight Python, YAML, & link validation CI
+│   │   └── release.yml                  # SemVer tag & docs validation on published releases
+│   ├── PULL_REQUEST_TEMPLATE.md         # Contributor PR checklist
+│   ├── RELEASE_TEMPLATE.md              # Standardized research release note template
+│   └── release.yml                      # Auto-generated GitHub release note categories
 ├── .gitignore
 ├── CHANGELOG.md                         # Release & repository milestone log
 ├── CODE_OF_CONDUCT.md                   # Contributor Covenant v2.1

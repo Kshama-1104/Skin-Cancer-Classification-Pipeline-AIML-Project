@@ -1,29 +1,65 @@
 # Changelog
 
-All notable repository-level changes are documented in this file.
+All notable changes to this project are documented here.
 
-## [Unreleased] — Open-Source Engineering, Modular Docs & CI Upgrade
+> **Release Status:** No formal GitHub Release has been published yet (`git tag -l` is empty). All historical research commits, model experiments, inference prototypes, and documentation updates prior to `v1.0.0` are tracked strictly under `[Unreleased]`. Future published releases follow [Semantic Versioning](docs/development/releases.md#1-semantic-versioning-strategy).
+
+---
+
+## [Unreleased]
 
 ### Added
-- Created structured `docs/` documentation hub ([docs/README.md](docs/README.md)):
-  - Architecture: [system-architecture.md](docs/architecture/system-architecture.md), [pipeline-workflow.md](docs/architecture/pipeline-workflow.md), [model-architectures.md](docs/architecture/model-architectures.md), [hybrid-optimization.md](docs/architecture/hybrid-optimization.md).
-  - Research: [research-methodology.md](docs/research/research-methodology.md), [dataset-protocols.md](docs/research/dataset-protocols.md), [experimental-results.md](docs/research/experimental-results.md), [research-contributions.md](docs/research/research-contributions.md), [publications.md](docs/research/publications.md), [patent-application.md](docs/research/patent-application.md).
-  - Guides: [installation.md](docs/guides/installation.md), [dataset-setup.md](docs/guides/dataset-setup.md), [training.md](docs/guides/training.md), [evaluation.md](docs/guides/evaluation.md), [inference.md](docs/guides/inference.md), [reproducibility.md](docs/guides/reproducibility.md).
-  - Development: [project-structure.md](docs/development/project-structure.md), [coding-standards.md](docs/development/coding-standards.md), [testing.md](docs/development/testing.md), [troubleshooting.md](docs/development/troubleshooting.md).
-- Added [scripts/validate_repo.py](scripts/validate_repo.py) and [.github/workflows/ci.yml](.github/workflows/ci.yml) for lightweight Python syntax, YAML, Mermaid, and Markdown link validation.
-- Added [.github/ISSUE_TEMPLATE/experiment_proposal.yml](.github/ISSUE_TEMPLATE/experiment_proposal.yml), [.github/ISSUE_TEMPLATE/reproducibility_issue.yml](.github/ISSUE_TEMPLATE/reproducibility_issue.yml), and [.github/ISSUE_TEMPLATE/config.yml](.github/ISSUE_TEMPLATE/config.yml).
+- Created structured modular documentation hub under [docs/](docs/README.md) (`21` focused guides covering system architecture, pipeline workflow, model architectures, hybrid HPO, methodology, dataset protocols, experimental results, publications, patent status, installation, training, evaluation, inference, reproducibility, coding standards, testing, and troubleshooting).
+- Added [scripts/validate_repo.py](scripts/validate_repo.py) and [.github/workflows/ci.yml](.github/workflows/ci.yml) for automated Markdown link/anchor, Mermaid diagram, YAML syntax, and Python compilation (`py_compile`) checks.
+- Configured GitHub release automation and contributor templates: [.github/release.yml](.github/release.yml), [.github/RELEASE_TEMPLATE.md](.github/RELEASE_TEMPLATE.md), [.github/workflows/release.yml](.github/workflows/release.yml), [.github/ISSUE_TEMPLATE/config.yml](.github/ISSUE_TEMPLATE/config.yml), [.github/ISSUE_TEMPLATE/experiment_proposal.yml](.github/ISSUE_TEMPLATE/experiment_proposal.yml), and [.github/ISSUE_TEMPLATE/reproducibility_issue.yml](.github/ISSUE_TEMPLATE/reproducibility_issue.yml).
+- Implemented local inference and deployment utilities in [skin cancer deploy web page/](skin%20cancer%20deploy%20web%20page): TorchScript model exporter ([export_to_torchscript.py](skin%20cancer%20deploy%20web%20page/export_to_torchscript.py)), core Flask REST server ([server.py](skin%20cancer%20deploy%20web%20page/server.py)), HTML/JS interface ([static/index.html](skin%20cancer%20deploy%20web%20page/static/index.html)), and four `timm` `vit_base_patch16_224` Flask variants (`d1/`, `d2/`, `d5/`, `df/`).
+- Implemented legacy TensorFlow/Keras CLI prediction scripts and diagnostic logs under [skin cancer checker/](skin%20cancer%20checker).
+- Implemented stratified dataset splitter ([split_dataset.py](skin%20cancer%20metaheriquest/d1/split_dataset.py)) preserving class ratios with `random.seed(42)`.
+- Committed two model checkpoints: [best_mobilenetv3large_model.keras](5%20models%20with%204%20optimizers/MobileNetV3Large-SGD/best_mobilenetv3large_model.keras) (`21.1 MB`) and [final_vit_pytorch.pt](VIT/vit-87.88%25/final_vit_pytorch.pt) (`12.5 MB`, `mobilenet_v3_large` `state_dict`).
 
 ### Changed
-- Rebuilt [README.md](README.md) with centered project identity, verified repository badges, concise summaries linking into `docs/`, and genuine `VIT/vit-97.70%/` confusion-matrix/ROC verification plots.
-- Upgraded [CONTRIBUTING.md](CONTRIBUTING.md) with language policy, research-integrity rules, notebook/checkpoint standards, direct-to-`main` maintainer workflow, and 4 contributor templates.
-- Upgraded [SECURITY.md](SECURITY.md) with detailed `torch.load`, Flask `debug=True`/`0.0.0.0`, upload-size/path-handling, external weight fetching, and clinical disclaimer guidance.
-- Expanded [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) with research rationale, protocol changes, evidence, and security sections.
+- Rebuilt [README.md](README.md) with verified validation-split summaries across all 78 experiment files, dataset protocol separation (`Protocol A1`, `Protocol A2`, `Protocol B`), authentic `VIT/vit-97.70%/` confusion matrix and ROC plots, and direct links into `docs/`.
+- Expanded [CONTRIBUTING.md](CONTRIBUTING.md) with language policy, research-integrity safeguards, notebook/checkpoint standards, direct-to-`main` workflow rules, and four contribution summary templates.
+- Expanded [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) with protocol tracking, validation outputs, research-integrity checks, and security review prompts.
 
-## [2026-12-03] — Initial Audit & Documentation Reconstruction (`0471d6f`)
-- Completed full audit of all 78 experiment files, Python scripts, JSON/ZIP artifacts, and checkpoints; reconstructed `README.md` and added initial `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`, and `.github/` templates.
+### Fixed
+- Corrected relative path depth in [docs/architecture/system-architecture.md](docs/architecture/system-architecture.md) and GitHub-style heading anchor slugification in [scripts/validate_repo.py](scripts/validate_repo.py).
 
-## [Baseline History] — Research & Deployment Milestones (from Git History)
-- **Dataset & Metaheuristic HPO:** Stratified splitting (`split_dataset.py`) and hybrid `PSO+GWO+WOA+GA+HHO` enhancement search (`skin cancer metaheriquest/`).
-- **CNN & Optimizer Benchmarks:** Baseline, fine-tuning, early-stopping, and 20-configuration optimizer matrix runs.
-- **Attention & Transformer Experiments:** `ResNet50+CBAM`, `ViT+CBAMTokens`, `Swin+AMP`, `VIT/` progression, and 14-class `ViT` runs (`37k dataset train models/`).
-- **Inference & Web UI Prototypes:** CLI prediction scripts (`skin cancer checker/`), TorchScript converter, and Flask web apps (`skin cancer deploy web page/`).
+### Research
+- Benchmarked six TF/Keras backbones (`Custom CNN`, `DenseNet201`, `EfficientNetB0`, `InceptionV3`, `MobileNetV3Large`, `ResNet152`) across baseline training, two-stage fine-tuning (`MixUp`, `AdamW`), `EarlyStopping`, and a 20-configuration optimizer matrix (`Adamax`, `AdamW`, `Nadam`, `SGD`) on the 3,297-image binary dataset (`d.zip`, 2,637 train / 660 val), reaching `89.85%` validation accuracy with `DenseNet201 + Nadam`.
+- Evaluated attention and hierarchical transformer architectures in [CBAM and other/](CBAM%20and%20other): `ResNet50 + CBAM` (`90.76%` val acc on 80/20), `ViT-B/16 + CBAMTokens` (`89.09%` val acc on 70/30), `swin_base_patch4_window7_224` + AMP + `FocalLoss` (`91.36%`), and `DermaViT224` (`91.97%`).
+- Executed progressive Vision Transformer iterations in [VIT/](VIT) reaching `92.58%` (`d.zip`) and `96.21%` (`edited.zip`) validation accuracy, with plot-only artifacts in [VIT/vit-97.70%/](VIT/vit-97.70%25) showing `645/660` (`97.73%`) and `0.999` per-class ROC-AUC.
+- Formulated a sequential hybrid metaheuristic optimization pipeline (`PSO -> GWO -> WOA -> GA -> HHO`) in [skin cancer metaheriquest/](skin%20cancer%20metaheriquest) across 11 enhancement parameters (`fitness_full = 2.1329` over 36,656 images) and applied offline enhancement via [vit_aug.ipynb](skin%20cancer%20metaheriquest/a2/vit_aug.ipynb).
+- Scaled differential-LR `vit_base_patch16_224` with `WeightedRandomSampler` across the 14-class, 36,656-image dataset (`n.zip`, 29,322 train / 7,334 val) in [37k dataset train models/](37k%20dataset%20train%20models), achieving `91.11%` validation accuracy and `0.9915` Macro AUC ([meta_vit.ipynb](37k%20dataset%20train%20models/91.11%25%2037k/meta_vit.ipynb)).
+
+### Documentation
+- Established [docs/development/releases.md](docs/development/releases.md) defining Semantic Versioning rules, the adjusted `v1.0.0`–`v2.0.0` release roadmap, release asset verification rules, and first-release readiness criteria.
+- Documented Springer Nature LNEE Vol. 1654 publication (`DOI: 10.1007/978-3-032-27343-7_35`), the under-review adaptive hybrid metaheuristic manuscript, and the pending patent application verification table in [docs/research/](docs/research/publications.md).
+
+### Security
+- Hardened [SECURITY.md](SECURITY.md) with academic-only / non-clinical disclaimer, private vulnerability reporting guidelines, warnings on unguarded `torch.load` deserialization, Flask `debug=True`/`0.0.0.0` exposure in deployment variants, upload size (`MAX_CONTENT_LENGTH`) and filename safety, and external weight provenance verification for `df/app.py`.
+
+---
+
+## Published Release Entry Format
+
+When formal releases begin at `v1.0.0`, new entries above `[Unreleased]` follow this exact structure:
+
+```markdown
+## [v1.0.0] - YYYY-MM-DD
+
+### Added
+- Actual new capabilities.
+
+### Changed
+- Actual modifications.
+
+### Research
+- Verified research and experimental contributions.
+
+### Documentation
+- Relevant documentation improvements.
+
+### Validation
+- Tests and validation commands actually executed.
+```

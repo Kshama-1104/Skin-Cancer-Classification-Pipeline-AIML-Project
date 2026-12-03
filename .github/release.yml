@@ -1,0 +1,47 @@
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+      - duplicate
+      - invalid
+      - wontfix
+    authors:
+      - dependabot
+      - github-actions[bot]
+  categories:
+    - title: "Research and Model Improvements"
+      labels:
+        - research
+        - experiment
+        - model
+    - title: "New Features"
+      labels:
+        - feat
+        - enhancement
+    - title: "Dataset and Preprocessing"
+      labels:
+        - dataset
+        - preprocessing
+        - enhancement-hpo
+    - title: "Performance and Optimization"
+      labels:
+        - perf
+        - optimization
+    - title: "Bug Fixes"
+      labels:
+        - bug
+        - fix
+    - title: "Documentation"
+      labels:
+        - documentation
+        - docs
+        - reproducibility
+    - title: "Security and Maintenance"
+      labels:
+        - security
+        - maintenance
+        - ci
+        - dependencies
+    - title: "Other Changes"
+      labels:
+        - "*"

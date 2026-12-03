@@ -20,11 +20,11 @@ This script verifies:
 
 ---
 
-## 2. GitHub Actions CI (`.github/workflows/ci.yml`)
+## 2. GitHub Actions CI (`.github/workflows/ci.yml` & `release.yml`)
 
-Triggered on pushes and pull requests to `main`:
-- Runs `python scripts/validate_repo.py` (with `PyYAML` installed so YAML validation always runs in CI).
-- **Not run in CI:** GPU notebook execution, dataset downloading, and live Flask model inference (no GPU runners or external dataset secrets are configured in CI).
+- **`ci.yml`** triggers on pushes and pull requests to `main`, installing `PyYAML` and running `python scripts/validate_repo.py`.
+- **`release.yml`** triggers on `release: [published]` with read-only `contents: read` permissions, verifies the SemVer tag format (`vMAJOR.MINOR.PATCH` or `-alpha.N`/`-beta.N`/`-rc.N`), and runs `python scripts/validate_repo.py`.
+- **Not run in CI:** GPU notebook execution, dataset downloading, model checkpoint uploading, and live Flask model inference (no GPU runners or external dataset secrets are configured in CI).
 
 ---
 

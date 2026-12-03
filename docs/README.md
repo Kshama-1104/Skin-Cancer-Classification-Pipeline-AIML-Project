@@ -30,5 +30,6 @@ Welcome to the documentation for **Skin Cancer Classification Pipeline**. This d
 - [Project Structure](development/project-structure.md) — Directory-by-directory inventory of the repository
 - [Coding Standards](development/coding-standards.md) — Python style, notebook hygiene, and direct-to-`main` commit rules
 - [Testing & Validation](development/testing.md) — Lightweight syntax, link, YAML, and CI checks
+- [Releases & Versioning](development/releases.md) — Semantic Versioning policy, roadmap, and release readiness
 - [Troubleshooting](development/troubleshooting.md) — Known issues (`.keras` / TF 2.10, `state_dict` loading, CLI flags)
 - [Contributing Guidelines](../CONTRIBUTING.md) | [Security Policy](../SECURITY.md) | [Code of Conduct](../CODE_OF_CONDUCT.md)

@@ -47,6 +47,7 @@ def collect_markdown_files() -> list[Path]:
         ROOT / "SECURITY.md",
         ROOT / "CHANGELOG.md",
         ROOT / ".github" / "PULL_REQUEST_TEMPLATE.md",
+        ROOT / ".github" / "RELEASE_TEMPLATE.md",
     ]
     docs_dir = ROOT / "docs"
     if docs_dir.exists():

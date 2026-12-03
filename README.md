@@ -47,6 +47,7 @@
 - [Research Publications](#research-publications)
 - [Patent Application](#patent-application)
 - [Limitations and Reproducibility](#limitations-and-reproducibility)
+- [Releases](#releases)
 - [Contributing](#contributing)
 - [Security](#security)
 - [Acknowledgements](#acknowledgements)
@@ -328,6 +329,35 @@ A **published patent application** is associated with this skin cancer classific
 - Raw datasets (`d.zip`, `edited.zip`, `n.zip`) are external, and `VIT/vit-97.70%/` lacks its training notebook.
 - DullRazor hair removal is not implemented in the current notebooks.
 - Full checklist & experiment reporting template: [docs/guides/reproducibility.md](docs/guides/reproducibility.md).
+
+---
+
+## Releases
+
+> **Release Status:** No formal GitHub Release has been published yet (`git tag -l` is empty). A latest-release badge is intentionally omitted until `v1.0.0` clears the first-release readiness gate.
+
+- **GitHub Releases:** [github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases)
+- **Git Tags:** [github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/tags](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/tags)
+- **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+- **Versioning Policy, Roadmap & Readiness Criteria:** [docs/development/releases.md](docs/development/releases.md)
+
+### Semantic Versioning
+Published releases will follow Semantic Versioning (`vMAJOR.MINOR.PATCH`, plus `-alpha.N` / `-beta.N` / `-rc.N` pre-releases where appropriate):
+- **`v1.0.0`:** First stable public research release after licensing, dependency consistency, and baseline checkpoint verification.
+- **`v1.X.0` (`MINOR`):** New verified research tracks, attention/enhancement methodologies, dataset protocols, or non-breaking tooling.
+- **`v1.X.Y` (`PATCH`):** Bug fixes, reproducibility errata, dependency patches, and documentation fixes.
+- **`v2.0.0` (`MAJOR`):** Breaking architectural, API, label-schema, or checkpoint format changes.
+
+### Obtaining a Release or Current Development State
+Once `v1.0.0` (or another tag) is published, download GitHub's generated source archive from the [Releases page](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases) or clone a specific tag:
+
+```bash
+# Clone a published release tag (example once v1.0.0 is released)
+git clone --branch v1.0.0 --depth 1 https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project.git
+
+# Current unreleased development snapshot on main
+git clone https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project.git
+```
 
 ---
 
