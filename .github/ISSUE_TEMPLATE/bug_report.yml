@@ -1,0 +1,47 @@
+name: Bug Report
+description: Report a bug in a training notebook, preprocessing script, exporter, or Flask inference app.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please provide exact file paths and environment details so we can reproduce it.
+  - type: input
+    id: affected-file
+    attributes:
+      label: Affected File / Notebook Path
+      description: Relative path in the repository (e.g., `skin cancer deploy web page/server.py`).
+      placeholder: skin cancer deploy web page/export_to_torchscript.py
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and the expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Exact commands, notebook cells, or inputs used.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error Output / Traceback
+      render: shell
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, PyTorch/TensorFlow/timm versions, GPU/CPU.
+      placeholder: |
+        - OS: Windows 11 / Ubuntu 22.04 / Google Colab
+        - Python: 3.10
+        - PyTorch / TensorFlow:
+    validations:
+      required: true
