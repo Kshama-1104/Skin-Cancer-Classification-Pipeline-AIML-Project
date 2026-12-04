@@ -239,10 +239,10 @@ See [docs/guides/installation.md](docs/guides/installation.md) for variant requi
 
 ## Dataset Configuration
 
-Raw datasets are stored externally (`used dataset/.gitkeep`). Expected layout is `train/<class>/` and `val/<class>/`. To split an unsplit directory using [split_dataset.py](skin%20cancer%20metaheriquest/d1/split_dataset.py) (configure `source_directory`, `train_ratio`, `val_ratio` inside `main()`):
+Raw datasets are stored externally (`used dataset/.gitkeep`). Expected layout is `train/<class>/` and `val/<class>/` (plus optional `test/<class>/` for new evaluations). To split an unsplit directory using [split_dataset.py](skin%20cancer%20metaheriquest/d1/split_dataset.py):
 
 ```bash
-python "skin cancer metaheriquest/d1/split_dataset.py"
+python "skin cancer metaheriquest/d1/split_dataset.py" --source-dir path/to/raw --output-dir path/to/out --train-ratio 0.8 --val-ratio 0.2 --yes
 ```
 
 See [docs/guides/dataset-setup.md](docs/guides/dataset-setup.md).

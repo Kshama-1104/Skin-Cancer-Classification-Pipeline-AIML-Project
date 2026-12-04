@@ -8,11 +8,14 @@ import io
 import os
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024  # 16 MB max upload
+Image.MAX_IMAGE_PIXELS = 25_000_000
 CORS(app)  # Enable CORS for frontend communication
 
 # Configuration - UPDATE THESE VALUES
 NUM_CLASSES = 2  # Two classes: benign and malignant
 CLASS_LABELS = ['benign', 'malignant']  # Your class names
+MODEL_PATH = os.environ.get('MODEL_PATH', 'model.pt')
 
 # Load your trained model
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -24,8 +27,11 @@ model = timm.create_model('vit_base_patch16_224', pretrained=False, num_classes=
 
 # Load the trained weights
 try:
-    # Load the state dictionary
-    state_dict = torch.load('model.pt', map_location=device)
+    # Load the state dictionary safely
+    try:
+        state_dict = torch.load(MODEL_PATH, map_location=device, weights_only=True)
+    except TypeError:
+        state_dict = torch.load(MODEL_PATH, map_location=device)
     
     # Handle different save formats
     if isinstance(state_dict, dict):
@@ -84,7 +90,14 @@ def predict():
             return jsonify({'error': 'No image provided'}), 400
         
         image_file = request.files['image']
-        
+        if not image_file or image_file.filename == '':
+            return jsonify({'error': 'No file selected'}), 400
+
+        allowed_extensions = {'png', 'jpg', 'jpeg', 'webp'}
+        file_ext = image_file.filename.rsplit('.', 1)[1].lower() if '.' in image_file.filename else ''
+        if file_ext not in allowed_extensions:
+            return jsonify({'error': 'Invalid file type. Only PNG, JPG, JPEG, WEBP allowed'}), 400
+
         # Read and preprocess image
         image = Image.open(io.BytesIO(image_file.read())).convert('RGB')
         image_tensor = transform(image).unsqueeze(0).to(device)
@@ -120,11 +133,14 @@ def health():
     })
 
 if __name__ == '__main__':
+    host = os.environ.get('HOST', '127.0.0.1')
+    port = int(os.environ.get('PORT', 5000))
+    debug = os.environ.get('FLASK_DEBUG', 'false').lower() == 'true'
     print("\n" + "="*50)
     print("ViT Model Server Starting...")
     print(f"Device: {device}")
     print(f"Number of classes: {NUM_CLASSES}")
-    print(f"Server running on: http://localhost:5000")
+    print(f"Server running on: http://{host}:{port}")
     print(f"Open index.html in your browser to use the interface")
     print("="*50 + "\n")
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=debug, host=host, port=port)

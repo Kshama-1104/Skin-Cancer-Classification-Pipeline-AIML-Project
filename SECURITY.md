@@ -22,19 +22,17 @@ If you discover a security issue in any script, dependency specification, or web
 
 ## Project-Specific Security Considerations
 
-### 1. Unsafe PyTorch Deserialization (`torch.load`)
-- Several scripts (`server.py`, `export_to_torchscript.py`, `d1/app.py`, `d2/app.py`, `d5/app.py`, `df/app.py`) call `torch.load(...)` without `weights_only=True`.
-- Standard `torch.load` uses Python `pickle`, which can execute arbitrary code when loading untrusted `.pt` files.
+### 1. PyTorch Deserialization (`torch.load`)
+- `server.py`, `export_to_torchscript.py`, `d1/app.py`, `d2/app.py`, `d2/app1.py`, `d5/app.py`, and `df/app.py` attempt `torch.load(..., weights_only=True)` when supported (falling back only on legacy PyTorch versions without `weights_only`).
 - **Guidance:** Only load `.pt` checkpoints you trained or explicitly trust; prefer TorchScript archives (`torch.jit.load`) for inference in `server.py`.
 
 ### 2. Flask Debug Mode & Network Binding
-- Variants `d1/app.py`, `d2/app.py`, `d2/app1.py`, `d5/app.py`, and `df/app.py` start Flask with `debug=True` and `host='0.0.0.0'`.
-- Exposing Werkzeug's interactive debugger on `0.0.0.0` allows arbitrary code execution from the network if reachable.
-- **Guidance:** Bind to `127.0.0.1` for local use and always set `debug=False` (as in `server.py`) outside isolated local testing.
+- All Flask inference servers (`server.py`, `d1/app.py`, `d2/app.py`, `d2/app1.py`, `d5/app.py`, `df/app.py`) default to `host="127.0.0.1"` and `debug=False` (configurable via `HOST`, `PORT`, and `FLASK_DEBUG=true`).
+- **Guidance:** Never enable `FLASK_DEBUG=true` on a `0.0.0.0`-bound interface reachable over untrusted networks.
 
 ### 3. Upload Handling & Path Risks
-- Flask `/predict` endpoints process uploaded image bytes in memory via `PIL.Image.open(io.BytesIO(...))` and validate extensions (`png`, `jpg`, `jpeg`) in `d1`, `d2`, and `df`.
-- **Guidance:** Enforce Flask `MAX_CONTENT_LENGTH` before production/shared use to mitigate oversized image / decompression-bomb memory exhaustion (`Image.MAX_IMAGE_PIXELS`). Never construct filesystem paths from user-supplied `image_file.filename`.
+- Flask servers configure `MAX_CONTENT_LENGTH = 16 MB` and `Image.MAX_IMAGE_PIXELS = 25_000_000`, validate uploaded extensions (`png`, `jpg`, `jpeg`, plus `webp` in `d5`), and process uploaded bytes strictly in memory (`io.BytesIO`) without writing user filenames to disk.
+- **Guidance:** Place servers behind a reverse proxy with TLS and rate limiting before shared network exposure.
 
 ### 4. External Weight Fetching & Dependencies
 - `skin cancer deploy web page/df/app.py` can download `model.pt` from a hardcoded Google Drive `DRIVE_FILE_ID` via `gdown` or from `HF_HUB_REPO` via `huggingface_hub`. Verify model provenance and checksums before loading external weights.

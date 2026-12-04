@@ -9,6 +9,8 @@ from flask import Flask, jsonify, request, send_from_directory
 
 
 app = Flask(__name__, static_folder="static", static_url_path="/static")
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024  # 16 MB max upload
+Image.MAX_IMAGE_PIXELS = 25_000_000
 
 
 def load_model(model_path: str) -> torch.nn.Module:
@@ -23,7 +25,10 @@ def load_model(model_path: str) -> torch.nn.Module:
     except Exception:
         pass
 
-    obj = torch.load(model_path, map_location=torch.device("cpu"))
+    try:
+        obj = torch.load(model_path, map_location=torch.device("cpu"), weights_only=True)
+    except TypeError:
+        obj = torch.load(model_path, map_location=torch.device("cpu"))
 
     # If it's a plain state_dict (OrderedDict), we cannot run inference without the model class
     if isinstance(obj, dict) and not hasattr(obj, "forward"):
@@ -80,8 +85,8 @@ MODEL = load_model(MODEL_PATH)
 def preprocess_image(image: Image.Image) -> torch.Tensor:
     image = image.convert("RGB")
     image = image.resize((IMAGE_SIZE, IMAGE_SIZE))
-    # Build a tensor directly from the PIL raw bytes to avoid numpy dependency
-    byte_tensor = torch.ByteTensor(torch.ByteStorage.from_buffer(image.tobytes()))
+    # Build a tensor directly from PIL raw bytes without deprecated ByteStorage or numpy
+    byte_tensor = torch.frombuffer(bytearray(image.tobytes()), dtype=torch.uint8)
     float_tensor = byte_tensor.float().div(255.0)
     float_tensor = float_tensor.view(IMAGE_SIZE, IMAGE_SIZE, 3).permute(2, 0, 1)
     # Normalize
@@ -112,6 +117,8 @@ def predict():
     if "image" not in request.files:
         return jsonify({"error": "No image file uploaded with field name 'image'"}), 400
     file = request.files["image"]
+    if not file or not file.filename:
+        return jsonify({"error": "No image file selected"}), 400
     try:
         image_bytes = file.read()
         image = Image.open(io.BytesIO(image_bytes))
@@ -132,7 +139,9 @@ def predict():
 
 
 if __name__ == "__main__":
+    host = os.environ.get("HOST", "127.0.0.1")
     port = int(os.environ.get("PORT", 8000))
-    app.run(host="0.0.0.0", port=port, debug=False)
+    debug = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
+    app.run(host=host, port=port, debug=debug)
 
 

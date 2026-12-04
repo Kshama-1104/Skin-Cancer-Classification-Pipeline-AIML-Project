@@ -35,22 +35,18 @@ For 14-Class Classification (`n.zip`), verify `29,322` training and `7,334` vali
 
 ## 3. Splitting an Unsplit Dataset (`split_dataset.py`)
 
-[skin cancer metaheriquest/d1/split_dataset.py](../../skin%20cancer%20metaheriquest/d1/split_dataset.py) copies `.png`, `.jpg`, and `.jpeg` images from class subdirectories into `train/` and `val/` with `random.seed(42)`.
+[skin cancer metaheriquest/d1/split_dataset.py](../../skin%20cancer%20metaheriquest/d1/split_dataset.py) copies image files from `<class>/` subfolders into stratified `train/`, `val/`, and optional `test/` directories with `random.seed(42)`.
 
-**Important Usage Details:**
-- The script does **not** accept CLI arguments (`--source_dir`, etc.).
-- Configuration variables are defined inside `main()`:
-  - `source_directory = "a1"`
-  - `train_ratio = 0.8`
-  - `val_ratio = 0.2`
-  - `random_seed = 42`
-- It prompts interactively (`Do you want to proceed with the split? (y/n):`).
-
-To run it:
+**CLI Usage:**
 ```bash
-# Edit source_directory / ratios inside split_dataset.py first if needed
-python "skin cancer metaheriquest/d1/split_dataset.py"
+# 2-way split (default 80/20)
+python "skin cancer metaheriquest/d1/split_dataset.py" --source-dir path/to/raw --output-dir path/to/out --train-ratio 0.8 --val-ratio 0.2 --seed 42 --yes
+
+# 3-way split with held-out test set (recommended for new experiments)
+python "skin cancer metaheriquest/d1/split_dataset.py" --source-dir path/to/raw --output-dir path/to/out --train-ratio 0.7 --val-ratio 0.15 --test-ratio 0.15 --seed 42 --yes
 ```
+
+*When invoked with zero flags (`python "skin cancer metaheriquest/d1/split_dataset.py"`), it defaults to interactive 80/20 splitting of `a1`.*
 
 ---
 

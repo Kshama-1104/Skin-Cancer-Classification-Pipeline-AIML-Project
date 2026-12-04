@@ -10,6 +10,8 @@ from datetime import datetime
 import logging
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024  # 16 MB max upload
+Image.MAX_IMAGE_PIXELS = 25_000_000
 CORS(app)
 
 logging.basicConfig(level=logging.INFO)
@@ -17,7 +19,7 @@ logger = logging.getLogger(__name__)
 
 # Configuration
 NUM_CLASSES = 2
-MODEL_PATH = 'model.pt'
+MODEL_PATH = os.environ.get('MODEL_PATH', 'model.pt')
 
 # Load model
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -26,8 +28,11 @@ logger.info(f"Using device: {device}")
 try:
     logger.info("Loading model...")
     model = timm.create_model('vit_base_patch16_224', pretrained=False, num_classes=NUM_CLASSES)
-    
-    state_dict = torch.load(MODEL_PATH, map_location=device)
+
+    try:
+        state_dict = torch.load(MODEL_PATH, map_location=device, weights_only=True)
+    except TypeError:
+        state_dict = torch.load(MODEL_PATH, map_location=device)
     
     if isinstance(state_dict, dict):
         if 'model_state_dict' in state_dict:
@@ -200,13 +205,16 @@ def server_error(e):
     return jsonify({'error': 'Internal server error'}), 500
 
 if __name__ == '__main__':
+    host = os.environ.get('HOST', '127.0.0.1')
+    port = int(os.environ.get('PORT', 5000))
+    debug = os.environ.get('FLASK_DEBUG', 'false').lower() == 'true'
     print("\n" + "="*60)
     print("🔬 SKIN CANCER DETECTION SYSTEM")
     print("="*60)
     print(f"📱 Device: {device}")
     print(f"🧠 Model: Vision Transformer (ViT)")
-    print(f"🌐 Server: http://localhost:5000")
+    print(f"🌐 Server: http://{host}:{port}")
     print(f"📄 Interface: Open index.html in your browser")
     print("="*60 + "\n")
-    
-    app.run(debug=True, host='0.0.0.0', port=5000)
+
+    app.run(debug=debug, host=host, port=port)

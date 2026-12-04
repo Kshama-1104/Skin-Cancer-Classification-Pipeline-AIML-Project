@@ -22,9 +22,9 @@ This guide documents real issues observed in repository logs and audit checks, a
 - **Cause:** Redirecting emoji `print()` output on Windows PowerShell defaults to `cp1252`.
 - **Fix:** Run with UTF-8 encoding enabled: `$env:PYTHONIOENCODING = "utf-8"`.
 
-## 5. `split_dataset.py` Ignores `--source_dir` / `--train_ratio` Flags
-- **Cause:** [split_dataset.py](../../skin%20cancer%20metaheriquest/d1/split_dataset.py) does not use `argparse`; it reads hardcoded `source_directory = "a1"`, `train_ratio = 0.8`, `val_ratio = 0.2` in `main()`.
-- **Fix:** Edit those constants directly inside `split_dataset.py` before running `python "skin cancer metaheriquest/d1/split_dataset.py"`.
+## 5. Legacy `split_dataset.py` Behavior Without Arguments
+- **Details:** Running [split_dataset.py](../../skin%20cancer%20metaheriquest/d1/split_dataset.py) with zero CLI arguments defaults to interactive splitting of `a1` (`80/20`).
+- **Fix:** Pass explicit flags (`--source-dir`, `--output-dir`, `--train-ratio`, `--val-ratio`, `--test-ratio`, `--yes`); run `python "skin cancer metaheriquest/d1/split_dataset.py" --help` for full options.
 
 ## 6. `ModuleNotFoundError: No module named 'torchvision'`
 - **Cause:** Running `export_to_torchscript.py` or `server.py` in a global Python environment without activating the project `.venv`.

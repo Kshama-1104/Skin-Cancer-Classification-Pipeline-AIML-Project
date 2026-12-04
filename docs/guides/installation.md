@@ -49,7 +49,7 @@ pip install -r "skin cancer deploy web page/df/requirements.txt"
 ```
 
 ### Option C: Full Research, Validation & Inference Environment
-Uses the unified root [requirements.txt](../../requirements.txt) covering PyTorch/`timm`, TensorFlow/Keras, OpenCV/`scikit-image`, Flask, and `PyYAML`:
+Uses the unified root [requirements.txt](../../requirements.txt) covering PyTorch/`timm`, TensorFlow/Keras, OpenCV/`scikit-image`, `pandas`, `jupyter`, Flask, and `PyYAML`:
 ```bash
 pip install -r requirements.txt
 ```

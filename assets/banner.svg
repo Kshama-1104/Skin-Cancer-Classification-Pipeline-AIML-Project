@@ -73,21 +73,21 @@
     
     <text x="-200" y="8" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="bold" 
           fill="white" text-anchor="middle">
-      97.70% Accuracy
+      96.21% Val Acc (ViT)
     </text>
     
     <circle cx="-60" cy="0" r="3" fill="white" opacity="0.5"/>
     
     <text x="0" y="8" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="bold" 
           fill="white" text-anchor="middle">
-      100+ Experiments
+      78 Experiment Runs
     </text>
     
     <circle cx="130" cy="0" r="3" fill="white" opacity="0.5"/>
     
     <text x="220" y="8" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="bold" 
           fill="white" text-anchor="middle">
-      8 Architectures
+      Binary &amp; 14-Class
     </text>
   </g>
 </svg>

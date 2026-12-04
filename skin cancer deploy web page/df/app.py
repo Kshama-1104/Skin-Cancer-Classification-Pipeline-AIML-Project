@@ -14,6 +14,8 @@ import base64
 import shutil
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024  # 16 MB max upload
+Image.MAX_IMAGE_PIXELS = 25_000_000
 CORS(app)
 
 # ----------------------------
@@ -101,10 +103,13 @@ def robust_load_model(model_path, num_classes=NUM_CLASSES):
     """
     Attempts to load the model robustly:
     - Instantiates a ViT model with timm, then loads state_dict (handles nested keys)
-    - If the file itself is a serialized model object, returns it directly.
+    - Uses weights_only=True when supported to avoid unsafe pickle execution.
     """
     logger.info(f"Attempting to load model from {model_path}")
-    obj = torch.load(model_path, map_location=device)
+    try:
+        obj = torch.load(model_path, map_location=device, weights_only=True)
+    except TypeError:
+        obj = torch.load(model_path, map_location=device)
 
     if isinstance(obj, dict):
         candidate = None
@@ -337,12 +342,15 @@ def server_error(e):
     return jsonify({'error': 'Internal server error'}), 500
 
 if __name__ == '__main__':
+    host = os.getenv('HOST', '127.0.0.1')
+    port = int(os.getenv('PORT', 5000))
+    debug = os.getenv('FLASK_DEBUG', 'false').lower() == 'true'
     print("\n" + "="*60)
     print("🔬 SKIN CANCER DETECTION SYSTEM")
     print("="*60)
     print(f"📱 Device: {device}")
     print(f"🧠 Model loaded: {model_loaded}")
-    print(f"🌐 Server: http://localhost:{os.getenv('PORT', 5000)}")
+    print(f"🌐 Server: http://{host}:{port}")
     print(f"📄 Interface: Open index.html in your browser (if present)")
     print("="*60 + "\n")
-    app.run(debug=True, host='0.0.0.0', port=int(os.getenv("PORT", 5000)))
+    app.run(debug=debug, host=host, port=port)

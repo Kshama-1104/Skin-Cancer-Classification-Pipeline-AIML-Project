@@ -20,12 +20,15 @@ All notable changes to this project are documented here.
 - Committed two model checkpoints: [best_mobilenetv3large_model.keras](5%20models%20with%204%20optimizers/MobileNetV3Large-SGD/best_mobilenetv3large_model.keras) (`21.1 MB`) and [final_vit_pytorch.pt](VIT/vit-87.88%25/final_vit_pytorch.pt) (`12.5 MB`, `mobilenet_v3_large` `state_dict`).
 
 ### Changed
-- Harmonized dependency bounds (`numpy>=1.24.0,<2.0` / `<1.28.0`) across [requirements.txt](requirements.txt) and `skin cancer deploy web page/{,d1,d2,d5,df}/requirements.txt`.
+- Added `pandas>=2.0.0` and `jupyter>=1.0.0` to root [requirements.txt](requirements.txt) and harmonized bounds (`numpy>=1.24.0,<2.0` / `<1.28.0`) across `skin cancer deploy web page/{,d1,d2,d5,df}/requirements.txt`.
+- Added `--source-dir`, `--output-dir`, `--train-ratio`, `--val-ratio`, `--test-ratio`, `--seed`, and `--yes` CLI arguments to [split_dataset.py](skin%20cancer%20metaheriquest/d1/split_dataset.py) for reproducible 2-way or 3-way splits.
+- Updated [assets/banner.svg](assets/banner.svg) stats bar (`96.21% Val Acc (ViT)`, `78 Experiment Runs`, `Binary & 14-Class`) to match code-verified baselines.
 - Rebuilt [README.md](README.md) with verified validation-split summaries across all 78 experiment files, dataset protocol separation (`Protocol A1`, `Protocol A2`, `Protocol B`), authentic `VIT/vit-97.70%/` confusion matrix and ROC plots, release governance links, and Apache-2.0 license notice.
 - Expanded [CONTRIBUTING.md](CONTRIBUTING.md) with language policy, research-integrity safeguards, notebook/checkpoint standards, direct-to-`main` workflow rules, and four contribution summary templates.
 - Expanded [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) with protocol tracking, validation outputs, research-integrity checks, and security review prompts.
 
 ### Fixed
+- Hardened Flask inference apps (`server.py`, `d1/app.py`, `d2/app.py`, `d2/app1.py`, `d5/app.py`, `df/app.py`): defaulted `HOST=127.0.0.1` and `debug=False` (env-configurable), added `MAX_CONTENT_LENGTH = 16 MB` and `Image.MAX_IMAGE_PIXELS = 25_000_000`, enforced `weights_only=True` `torch.load` fallback, replaced deprecated `ByteStorage` in `server.py`, and validated uploaded extensions in `d5/app.py`.
 - Added `--preset mobilenet_v3_large_256` and safe `weights_only=True` fallback in [export_to_torchscript.py](skin%20cancer%20deploy%20web%20page/export_to_torchscript.py) to match [VIT/vit-87.88%/final_vit_pytorch.pt](VIT/vit-87.88%25/final_vit_pytorch.pt).
 - Corrected relative path depth in [docs/architecture/system-architecture.md](docs/architecture/system-architecture.md) and GitHub-style heading anchor slugification in [scripts/validate_repo.py](scripts/validate_repo.py).
 
