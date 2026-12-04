@@ -21,7 +21,8 @@ Skin-Cancer-Classification-Pipeline-AIML-Project/
 ├── CHANGELOG.md                         # Release & repository milestone log
 ├── CODE_OF_CONDUCT.md                   # Contributor Covenant v2.1
 ├── CONTRIBUTING.md                      # Research integrity & contributor guide
-├── LICENSE                              # Apache License 2.0 (Copyright 2025-2026 Kshama Mishra)
+├── LICENSE                              # Apache License 2.0 (Copyright 2026 Kshama Mishra)
+├── NOTICE                               # Apache-2.0 Section 4(d) attribution & dependency notices
 ├── README.md                            # Primary project landing page
 ├── SECURITY.md                          # Security & clinical disclaimer policy
 ├── requirements.txt                     # Unified root research, validation & inference dependencies

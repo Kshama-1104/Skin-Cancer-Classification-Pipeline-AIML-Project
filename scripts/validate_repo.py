@@ -149,6 +149,14 @@ def validate_requirements() -> tuple[int, list[str]]:
     errors: list[str] = []
     if not (ROOT / "LICENSE").exists():
         errors.append("Root LICENSE file is missing.")
+    else:
+        lic_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+        if "Apache License" not in lic_text or "Version 2.0" not in lic_text:
+            errors.append("Root LICENSE does not contain Apache License 2.0 header.")
+        if "Copyright 2026 Kshama Mishra" not in lic_text:
+            errors.append("Root LICENSE is missing 'Copyright 2026 Kshama Mishra'.")
+    if not (ROOT / "NOTICE").exists():
+        errors.append("Root NOTICE file is missing.")
     if not (ROOT / "requirements.txt").exists():
         errors.append("Root requirements.txt file is missing.")
 

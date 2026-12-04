@@ -9,7 +9,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ### Added
-- Committed root [LICENSE](LICENSE) under the **Apache License, Version 2.0** (`Copyright 2025-2026 Kshama Mishra`).
+- Committed root [LICENSE](LICENSE) (`Apache License 2.0`, `Copyright 2026 Kshama Mishra`) and [NOTICE](NOTICE) (Apache-2.0 Section 4(d) attribution and third-party dependency notices).
 - Added unified root [requirements.txt](requirements.txt) for research, repository validation, and inference dependencies.
 - Created structured modular documentation hub under [docs/](docs/README.md) (`22` focused guides covering system architecture, pipeline workflow, model architectures, hybrid HPO, methodology, dataset protocols, experimental results, publications, patent status, installation, training, evaluation, inference, reproducibility, coding standards, testing, releases, and troubleshooting).
 - Added [scripts/validate_repo.py](scripts/validate_repo.py) and [.github/workflows/ci.yml](.github/workflows/ci.yml) for automated Markdown link/anchor, Mermaid diagram, YAML syntax, and Python compilation (`py_compile`) checks.

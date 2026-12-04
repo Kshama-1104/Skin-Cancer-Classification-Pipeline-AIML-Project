@@ -1,0 +1,40 @@
+Skin Cancer Classification Pipeline
+Copyright 2026 Kshama Mishra
+
+This product includes original research pipelines, model architectures, evaluation
+documentation, and local inference scripts developed by Kshama Mishra and
+collaborators (https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project),
+distributed under the Apache License, Version 2.0 (see LICENSE).
+
+================================================================================
+Third-Party Dependencies (Not Vendored in Source)
+================================================================================
+
+This repository declares third-party Python dependencies in `requirements.txt`
+and `skin cancer deploy web page/*/requirements.txt`. Those packages are
+installed separately from PyPI and remain governed by their respective upstream
+open-source licenses:
+
+- Apache-2.0: timm, tensorflow, opencv-python-headless, huggingface-hub
+- BSD / MIT / PSF Permissive: torch (Apache-2.0 / BSD-3-Clause / MIT),
+  torchvision (BSD), numpy (BSD-3-Clause), scikit-image (BSD-3-Clause /
+  BSD-2-Clause / MIT), scikit-learn (BSD-3-Clause), seaborn (BSD),
+  flask (BSD-3-Clause), pillow (MIT-CMU), flask-cors (MIT), pyyaml (MIT),
+  gdown (MIT), matplotlib (PSF / Matplotlib License Agreement)
+- Dual-licensed: tqdm (MPL-2.0 AND MIT)
+
+================================================================================
+Community Standards, Pretrained Weights & External Datasets
+================================================================================
+
+- CODE_OF_CONDUCT.md is adapted from Contributor Covenant, version 2.1
+  (https://www.contributor-covenant.org), licensed under CC BY 4.0.
+- Pretrained ImageNet weights downloaded at runtime via `timm`, `torchvision`,
+  or `tf.keras.applications` remain subject to their upstream model licenses.
+- External dermatological datasets are not redistributed in this repository and
+  remain subject to their original dataset terms, attribution rules, and privacy
+  restrictions.
+- Research Citation: D. Tripathi, M. P. Sahajwani, K. Mishra, G. Singh,
+  K. Sharma, and P. B. Singh, "Transformer-Enhanced CNN Framework for Automated
+  Skin Cancer Classification," Lecture Notes in Electrical Engineering, Vol. 1654,
+  pp. 411-420, Springer Nature (DOI: 10.1007/978-3-032-27343-7_35).

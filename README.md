@@ -382,4 +382,4 @@ Please review [SECURITY.md](SECURITY.md) for PyTorch checkpoint deserialization 
 
 ## License
 
-Licensed under the **[Apache License, Version 2.0](LICENSE)** (`Copyright 2025-2026 Kshama Mishra`), which includes an express copyright and patent license for original source code, documentation, and compatible repository artifacts. External third-party datasets remain subject to their respective upstream terms and privacy restrictions.
+Licensed under the **[Apache License, Version 2.0](LICENSE)** (`Copyright 2026 Kshama Mishra`), which provides an express copyright and patent license for original source code, documentation, and compatible repository artifacts. See [NOTICE](NOTICE) for Apache-2.0 Section 4(d) attribution notices and third-party dependency license summaries. External third-party datasets remain subject to their respective upstream terms and privacy restrictions.
