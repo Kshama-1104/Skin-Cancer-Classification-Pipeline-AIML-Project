@@ -1,28 +1,47 @@
 name: Feature Request
-description: Propose a new research experiment, explainability tool, or deployment improvement.
+description: Propose an engineering improvement, API enhancement, optimization speedup, or test addition.
 title: "[Feature]: "
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        Suggest an improvement or research extension for this repository.
+        Suggest an engineering or modeling improvement for this repository. For new scientific hypotheses or ablations, consider using the Experiment Proposal template.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Target Subsystem
+      options:
+        - Experimentation Engine (skin_cancer_pipeline/experiment)
+        - Inference Platform & REST API (skin_cancer_pipeline/inference)
+        - Metaheuristic Optimization (skin_cancer_pipeline/optimization)
+        - Testing, CI & Developer Experience
+        - Legacy Scripts / Notebooks / Documentation
+    validations:
+      required: true
   - type: textarea
     id: summary
     attributes:
       label: Summary
-      description: What would you like to add or improve?
+      description: What capability would you like to add or improve?
     validations:
       required: true
   - type: textarea
     id: motivation
     attributes:
-      label: Motivation & Research Context
-      description: Why is this useful for dermatological imaging research or reproducibility?
+      label: Motivation & Context
+      description: What contributor or user problem does this solve?
     validations:
       required: true
   - type: textarea
     id: implementation
     attributes:
-      label: Proposed Implementation / Affected Components
-      description: Which directories or pipelines would this touch?
+      label: Proposed Implementation & Affected Files
+      description: Which files, classes, or CLI commands would this touch?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria & Verification Tests
+      description: Concrete checks or tests (`tests/`) needed to verify completion.

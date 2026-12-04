@@ -1,12 +1,12 @@
 name: New Experiment Proposal
-description: Propose a new deep learning architecture, ablation study, or enhancement experiment.
+description: Propose a new deep learning architecture, ablation study, or metaheuristic optimization experiment.
 title: "[Experiment]: "
-labels: ["research", "experiment"]
+labels: ["research", "experiment", "AI/ML"]
 body:
   - type: markdown
     attributes:
       value: |
-        Propose a new reproducible experiment aligned with the repository's research protocols.
+        Propose a new reproducible experiment aligned with the repository's research protocols or `skin_cancer_pipeline` tooling.
   - type: textarea
     id: hypothesis
     attributes:
@@ -22,20 +22,20 @@ body:
         - Protocol A1 — Binary (3,297 images, 2,637/660 split)
         - Protocol A2 — Binary (3,297 images, 2,307/990 split)
         - Protocol B — 14-Class (36,656 images, 29,322/7,334 split)
-        - New / External Benchmark (specify below)
+        - Public External Dataset / Synthetic Reproducibility Benchmark
     validations:
       required: true
   - type: textarea
     id: setup
     attributes:
       label: Proposed Architecture, Preprocessing & Training Setup
-      description: Backbone, attention/enhancement modules, optimizer, loss, scheduler, and seed.
+      description: Backbone, attention/enhancement modules, optimizer, loss, scheduler, and seed(s).
     validations:
       required: true
   - type: textarea
     id: evaluation
     attributes:
-      label: Evaluation Plan & Baselines
-      description: Which existing runs will this be compared against, and which metrics will be reported?
+      label: Evaluation Plan, Baselines & Reproducibility Checks
+      description: Which baselines will this be compared against, which metrics (`accuracy`, `macro_f1`, `roc_auc`) will be reported, and how will tests verify it?
     validations:
       required: true
