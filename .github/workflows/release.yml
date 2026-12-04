@@ -75,7 +75,15 @@ jobs:
         run: python -m pip install --no-cache-dir pyyaml
 
       - name: Run repository integrity checks
-        run: python scripts/validate_repo.py
+        env:
+          TAG: ${{ steps.resolve_tag.outputs.tag }}
+        run: |
+          if [ -f scripts/validate_repo.py ]; then
+            python scripts/validate_repo.py
+          else
+            echo "::notice::scripts/validate_repo.py does not exist at historical tag '$TAG' (pre-dates 2026-12-03 validator); skipping full repo validator and running fallback syntax checks."
+            python -m compileall -q .
+          fi
 
       - name: Audit existing release metadata (read-only)
         if: github.event_name == 'release'
