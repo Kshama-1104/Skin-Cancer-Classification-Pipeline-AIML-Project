@@ -263,17 +263,28 @@ Every notebook runs post-training validation evaluation (`accuracy_score`, `clas
 
 ## Inference Instructions
 
-Export a PyTorch `state_dict` to TorchScript and run the local Flask server:
+### Unified Python Package & CLI (`skin_cancer_pipeline`)
+
+Install the unified Python package cleanly (`pip install -e .` alongside PyTorch/Flask dependencies) and run reproducible experimentation, verified inference, or hybrid enhancement optimization:
 
 ```powershell
-cd "skin cancer deploy web page"
-python export_to_torchscript.py --checkpoint path/to/state_dict.pt --out model_scripted.pt --image-size 224 --num-classes 2 --preset vit_b_16
+# Experimentation engine (`split`, `train`, `evaluate`, `compare`)
+python -m skin_cancer_pipeline.cli.experiment init-config --out exp.json --dataset-dir path/to/data --arch resnet18_cbam
+python -m skin_cancer_pipeline.cli.experiment train --config exp.json
 
-$env:MODEL_PATH = "model_scripted.pt"
-python server.py
+# Model management & verified REST/CLI inference (`models/registry.json`)
+python -m skin_cancer_pipeline.cli.infer list-models --verify-sha256
+python -m skin_cancer_pipeline.cli.infer predict --image "skin cancer checker/1.png"
+python -m skin_cancer_pipeline.cli.infer serve --host 127.0.0.1 --port 8000
+
+# Hybrid metaheuristic enhancement optimization (`benchmark`, `sensitivity`, `ablate`)
+python -m skin_cancer_pipeline.cli.optimize benchmark --data-dir path/to/images --out-dir outputs/opt_bench
+
+# Run automated unit and integration test suite
+python -m unittest discover -s tests -v
 ```
 
-Open `http://localhost:8000` in a browser. Deployment variants (`d1/`, `d2/`, `d5/`, `df/`) and `final_vit_pytorch.pt` export notes are covered in [docs/guides/inference.md](docs/guides/inference.md).
+Legacy deployment utilities (`export_to_torchscript.py`, `server.py`, and `d1/`–`df/`) remain preserved under `skin cancer deploy web page/` (covered in [docs/guides/inference.md](docs/guides/inference.md)).
 
 ---
 

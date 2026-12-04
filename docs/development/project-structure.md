@@ -23,9 +23,18 @@ Skin-Cancer-Classification-Pipeline-AIML-Project/
 ├── CONTRIBUTING.md                      # Research integrity & contributor guide
 ├── LICENSE                              # Apache License 2.0 (Copyright 2026 Kshama Mishra)
 ├── NOTICE                               # Apache-2.0 Section 4(d) attribution & dependency notices
+├── pyproject.toml                       # Editable package definition & CLI entrypoints
 ├── README.md                            # Primary project landing page
 ├── SECURITY.md                          # Security & clinical disclaimer policy
 ├── requirements.txt                     # Unified root research, validation & inference dependencies
+├── skin_cancer_pipeline/                # Unified research, inference, & optimization Python package
+│   ├── cli/                             # CLI entrypoints (`experiment`, `infer`, `optimize`)
+│   ├── experiment/                      # Config, data loading/splitting, models, trainer, eval, SVG charts
+│   ├── inference/                       # Model registry, verified loader, predictor service, Flask REST API
+│   └── optimization/                    # 11-param enhancement, fitness, PSO/GWO/WOA/GA/HHO, sensitivity & ablation
+├── models/
+│   └── registry.json                    # Verified checkpoint metadata & SHA-256 registry
+├── tests/                               # Automated unit & integration test suite (`unittest`)
 ├── docs/                                # Modular technical & research documentation
 │   ├── README.md
 │   ├── architecture/                    # System, pipeline, model, & hybrid HPO docs

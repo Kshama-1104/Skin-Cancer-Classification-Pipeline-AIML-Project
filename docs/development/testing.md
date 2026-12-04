@@ -28,7 +28,22 @@ This script verifies:
 
 ---
 
-## 3. Manual Smoke Checks (When Modifying Inference Code)
+## 3. Automated Unit & Integration Test Suite (`tests/`)
+
+Run the end-to-end automated test suite in an environment with `requirements.txt` or `skin cancer deploy web page/requirements.txt` + `scipy` installed:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Coverage across `tests/`:
+- **`tests/test_experiment_engine.py`:** Config validation & YAML/JSON serialization, corrupt-image rejection, deterministic stratified splitting, all supported PyTorch architectures (`custom_cnn`, `mobilenet_v3_large_256`, `resnet18_cbam`, `vit_tiny_patch16_224`, `vit_tiny_cbam_tokens`, `swin_tiny_patch4_window7_224`), `FocalLoss`, differential LR groups, training/resume/evaluation/comparison SVGs, and `scc-experiment` CLI.
+- **`tests/test_inference_platform.py`:** Training-serving preprocessing parity (`resize_crop`), `ModelRegistry` loading of `VIT/vit-87.88%/final_vit_pytorch.pt`, SHA-256 verification & mismatch rejection, fail-closed handling of missing binaries & Keras `.keras` weights without TensorFlow, Flask REST API (`/health`, `/ready`, `/models`, `/predict` multipart + base64), legacy `server.py` TorchScript SHA-256 check, and `scc-infer` CLI.
+- **`tests/test_optimization_system.py`:** 11-parameter encoding/decoding, deterministic image enhancement, objective metrics, standalone optimizers (`pso`, `gwo`, `woa`, `ga`, `hho`) + `hybrid_sequential` / `hybrid_adaptive`, optimizer benchmarking & convergence SVGs, parameter sensitivity sweeps, controlled raw-vs-enhanced classification ablation, and `scc-optimize` CLI.
+
+---
+
+## 4. Manual Smoke Checks (When Modifying Legacy Inference Scripts)
 
 When editing [export_to_torchscript.py](../../skin%20cancer%20deploy%20web%20page/export_to_torchscript.py) or [server.py](../../skin%20cancer%20deploy%20web%20page/server.py), install [skin cancer deploy web page/requirements.txt](../../skin%20cancer%20deploy%20web%20page/requirements.txt) in a virtual environment and verify:
 ```bash

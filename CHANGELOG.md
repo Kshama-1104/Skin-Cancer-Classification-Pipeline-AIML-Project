@@ -8,6 +8,13 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+- Implemented unified `skin_cancer_pipeline` Python package (`pyproject.toml`, structured logging, typed domain exceptions) with three CLI entrypoints (`scc-experiment`, `scc-infer`, `scc-optimize`):
+  - **Experimentation Engine (`skin_cancer_pipeline/experiment/`):** Centralized dataset validation & stratified splitting, training-only augmentations, configurable YAML/JSON experiment management, CNN/ResNet-CBAM/ViT-CBAMTokens/Swin builders, `FocalLoss` & differential LR support, optimizers (`adamw`/`adamax`/`nadam`/`sgd`/`adam`) and schedulers (`cosine`/`onecycle`/`step`), early stopping, safe checkpoint save/restore, precision/recall/F1/accuracy/ROC-AUC/confusion-matrix reporting, SVG visualization & cross-run comparison.
+  - **Model Management & Inference Platform (`skin_cancer_pipeline/inference/`, `models/registry.json`):** Centralized model registry explicitly distinguishing verified PyTorch/TorchScript artifacts from unavailable TensorFlow `.keras` runtimes, shared train/eval/serve preprocessing parity, mandatory pre-load SHA-256 verification (including legacy `server.py` TorchScript verification), strict `weights_only=True` deserialization, CLI prediction, and Flask REST API (`/health`, `/ready`, `/models`, `/predict`).
+  - **Integrated Metaheuristic Optimization System (`skin_cancer_pipeline/optimization/`):** Standalone PSO, GWO, WOA, GA, and HHO optimizers, sequential & adaptive hybrid controllers, 11-parameter deterministic image enhancement, no-reference quality objective `(entropy, contrast, edge)`, multi-algorithm benchmarking, 1D parameter sensitivity sweeps, convergence SVGs, and raw-vs-enhanced classification ablation integration.
+- Added automated `unittest` unit and integration suite under `tests/` (`test_experiment_engine.py`, `test_inference_platform.py`, `test_optimization_system.py`).
+
 ### Documentation & Release Engineering
 - Replaced temporary non-SemVer historical tags with annotated semantic version tags (`v0.2.0` through `v0.7.0`) and published retrospective GitHub Releases (`make_latest=false`), keeping `v1.0.0` as the latest stable release.
 - Updated [.github/workflows/release.yml](.github/workflows/release.yml) to skip `scripts/validate_repo.py` with an explicit notice and run fallback `compileall` syntax validation on pre-validator historical tags.
