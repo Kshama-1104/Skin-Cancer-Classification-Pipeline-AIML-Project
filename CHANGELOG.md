@@ -2,14 +2,16 @@
 
 All notable changes to this project are documented here.
 
-> **Release Status:** **`v1.0.0 — Initial Research Release`** is published as the first official GitHub Release (`2026-12-04`, [`releases/tag/v1.0.0`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases/tag/v1.0.0)). Earlier development phases (`2025-10-03` – `2026-02-25`) are preserved via annotated Git milestone tags (`milestone/*`) documented in [docs/development/releases.md](docs/development/releases.md) and [HISTORICAL_RELEASE_ROADMAP.md](HISTORICAL_RELEASE_ROADMAP.md), rather than retroactive `v0.x` releases. Published releases follow [Semantic Versioning](docs/development/releases.md#3-semantic-versioning-strategy).
+> **Release Status:** **`v1.0.0 — Initial Research Release`** is the latest official release (`2026-12-04`, [`releases/tag/v1.0.0`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases/tag/v1.0.0)). Retrospective historical releases `v0.2.0` through `v0.7.0` (`2025-11-04` – `2026-02-25` original commits; published retrospectively on `2026-12-04` with `make_latest=false`) document the project's pre-`v1.0.0` research progression in [docs/development/releases.md](docs/development/releases.md) and [HISTORICAL_RELEASE_ROADMAP.md](HISTORICAL_RELEASE_ROADMAP.md). Published releases follow [Semantic Versioning](docs/development/releases.md#3-semantic-versioning-strategy).
 
 ---
 
 ## [Unreleased]
 
-### Documentation
-- Added annotated historical Git milestone tags (`milestone/2025-11-04-metaheuristic-hpo`, `milestone/2025-12-20-cnn-benchmarking`, `milestone/2026-01-04-attention-swin`, `milestone/2026-01-15-multiclass-37k`, `milestone/2026-02-10-vit-progression`, `milestone/2026-02-25-inference-prototype`) and documented the chronological Oct 2025 – Dec 2026 evolution in [docs/development/releases.md](docs/development/releases.md), [README.md](README.md), and [HISTORICAL_RELEASE_ROADMAP.md](HISTORICAL_RELEASE_ROADMAP.md) while keeping `v1.0.0` untouched.
+### Documentation & Release Engineering
+- Replaced temporary non-SemVer historical tags with annotated semantic version tags (`v0.2.0` through `v0.7.0`) and published retrospective GitHub Releases (`make_latest=false`), keeping `v1.0.0` as the latest stable release.
+- Updated [.github/workflows/release.yml](.github/workflows/release.yml) to skip `scripts/validate_repo.py` with an explicit notice and run fallback `compileall` syntax validation on pre-validator historical tags.
+- Updated [docs/development/releases.md](docs/development/releases.md), [README.md](README.md), [CHANGELOG.md](CHANGELOG.md), and [HISTORICAL_RELEASE_ROADMAP.md](HISTORICAL_RELEASE_ROADMAP.md) to distinguish original historical commit dates from retrospective GitHub Release publication dates.
 
 ---
 

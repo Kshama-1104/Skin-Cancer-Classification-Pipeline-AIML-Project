@@ -5,9 +5,9 @@
 **Audit Date:** `2026-12-04`  
 **Audit Scope:** Full Git history on `main` (`88` commits) and remote branch `origin/phase-1/repository-audit-and-readme` (`1` superseded commit, `89` total commits across `--all`).
 
-> **Implementation Status (`2026-12-04`):** **Option A Approved & Implemented** — The six verified historical milestone tags (`milestone/2025-11-04-metaheuristic-hpo`, `milestone/2025-12-20-cnn-benchmarking`, `milestone/2026-01-04-attention-swin`, `milestone/2026-01-15-multiclass-37k`, `milestone/2026-02-10-vit-progression`, and `milestone/2026-02-25-inference-prototype`) are created as annotated Git tags only (no retroactive `v0.x` GitHub Releases), preserving `v1.0.0` untouched as the first published stable release.
+> **Published Semantic Release History (`2026-12-04`):** Six historical semantic version tags (`v0.2.0` through `v0.7.0`) and their corresponding retrospective GitHub Releases (`make_latest=false`) are published alongside **[`v1.0.0 — Initial Research Release`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases/tag/v1.0.0)** (`Latest`), supported by historical tag compatibility in [.github/workflows/release.yml](.github/workflows/release.yml).
 
-> **Scope & Integrity Notice:** No commit timestamps or Git history were modified, and `v1.0.0` remains untouched as the Latest stable release.
+> **Scope & Integrity Notice:** No commit timestamps or Git history were modified, original historical commit dates are explicitly distinguished from retrospective `2026-12-04` GitHub Release dates, and `v1.0.0` remains untouched as the Latest stable release.
 
 ---
 
@@ -65,7 +65,7 @@ Before choosing *how* (or whether) to expose historical milestones on GitHub's R
 ### 3.2 Existing CI Failure Hazard on Historical `v*` Tags (`.github/workflows/release.yml`)
 - `.github/workflows/release.yml` triggers on `push: tags: ["v*"]` and executes `python scripts/validate_repo.py` against the checked-out tagged tree.
 - `scripts/validate_repo.py` was not introduced until commit `36e0f738` (`2026-12-03 12:15:45 +0530`).
-- **Impact:** Any `v0.x.0` SemVer tag pushed against historical commits (`2025-10-03` to `2026-02-25`) will cause the `Release Validation & Idempotent Automation` workflow to fail red with `can't open file 'scripts/validate_repo.py': [Errno 2] No such file or directory` unless `.github/workflows/release.yml` is explicitly guarded or non-`v*` milestone tags are used.
+- **Impact:** Any `v0.x.0` SemVer tag pushed against historical commits (`2025-10-03` to `2026-02-25`) would fail `validate-release` if `scripts/validate_repo.py` were executed unconditionally. This is resolved in [.github/workflows/release.yml](.github/workflows/release.yml) (`edd9c7eb`), which skips missing `scripts/validate_repo.py` with an explicit notice and runs `python -m compileall -q .` syntax checks instead.
 
 ### 3.3 Missing Licenses, Private Datasets & Pre-Audit Inference Caveats in Historical Commits
 - Root `LICENSE` (`Apache-2.0`) and `NOTICE` did not exist in the repository until `2026-12-03` / `2026-12-04` (`e828ffe8`, `ca849ef7`).
@@ -100,29 +100,27 @@ Below is an evidence audit of all 9 investigation topics requested in Phase 2, k
 
 ## 5. Detailed Historical Milestone Specifications & Draft Release Notes
 
-> Every candidate below references an exact verified commit SHA and its original Git commit timestamp. If any candidate is published via GitHub Releases, GitHub will show the **actual publication date**, so each draft embeds both dates explicitly and **must be published with `--prerelease` (`--latest=false`)**.
+> Every historical release below references an exact verified commit SHA and its original Git commit timestamp. All historical entries (`v0.2.0`–`v0.7.0`) were published retrospectively on `2026-12-04` with `make_latest=false`, explicitly stating both their original commit date and their retrospective publication date.
 
 ---
 
-### Milestone Candidate 0 (Optional Light Tag Only — Not Recommended as Standalone GitHub Release)
+### Milestone Candidate 0 (Consolidated Into `v0.2.0`)
 
-- **Proposed Milestone Tag:** `milestone/2025-10-10-workspace-setup` *(or `v0.1.0` only if enumerating every phase)*
-- **Release Title:** `v0.1.0 — Project Initialization, Architecture Visuals & Dataset Splitter (Historical Archive)`
-- **Original Commit SHA:** `ffa67384a3241cab88cbb8685e03af4113be085c`
+- **Consolidated Into:** [`v0.2.0`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases/tag/v0.2.0) (`dd67be13242922168e6b33a87c0f3dcc5cf300af`)
+- **Commit SHA (`ffa67384`):** `ffa67384a3241cab88cbb8685e03af4113be085c`
 - **Original Commit Date:** `2025-10-10 11:45:00 +0530` (preceded by `9c217017` on `2025-10-03` and `4db37a94` on `2025-10-06`)
 - **Features Actually Introduced:** `.gitignore`, `used dataset/.gitkeep`, initial SVG architecture/pipeline diagrams (`assets/*.svg`), and the initial interactive 2-way stratified dataset splitting script (`skin cancer metaheriquest/d1/split_dataset.py` using `random.seed(42)`).
 - **Relevant Files & Directories:** `.gitignore`, `used dataset/.gitkeep`, `assets/`, `skin cancer metaheriquest/d1/split_dataset.py` (`9` files total at `ffa67384`).
 - **Evidence:** `git ls-tree -r ffa67384` shows `9` tracked files and zero training notebooks or models.
-- **Standalone Qualification:** **No (merge into `M1` or keep as Git-only tag).**
+- **Standalone Qualification:** **Merged into `v0.2.0` (`dd67be13`)** to keep semantic versions tied to substantial research milestones.
 
 ---
 
-### Milestone Candidate 1 (`M1`): Hybrid Metaheuristic Image Enhancement HPO
+### Milestone 1 (`v0.2.0`): Hybrid Metaheuristic Optimization
 
-- **Proposed Historical Tag:** `milestone/2025-11-04-metaheuristic-hpo` *(SemVer alternative if CI-guarded: `v0.2.0` pre-release)*
-- **Release Title:** `v0.2.0 — Hybrid Metaheuristic Image Enhancement HPO (Historical Milestone — Oct–Nov 2025)`
+- **Published Semantic Tag & Release:** [`v0.2.0 — Hybrid Metaheuristic Optimization`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases/tag/v0.2.0) (`make_latest=false`, retrospective publication `2026-12-04`)
 - **Original Commit SHA:** `dd67be13242922168e6b33a87c0f3dcc5cf300af`
-- **Original Commit Date:** `2025-11-04 16:30:00 +0530` (spanning `feeed526` on `2025-10-20` through `dd67be13` on `2025-11-04`)
+- **Original Commit Date:** `2025-11-04 16:30:00 +0530` (spanning `9c217017` on `2025-10-03` and `feeed526` on `2025-10-20` through `dd67be13` on `2025-11-04`)
 - **Features Actually Introduced:** Sequential 5-stage metaheuristic hyperparameter optimization (`PSO -> GWO -> WOA -> GA -> HHO`) across 11 image enhancement parameters (`Untitled0.ipynb`), serialized HPO parameter output (`hpo_best_image_enhancement.json`), two result archives (`Enhancement_HPO_sample_then_full-*.zip`), convergence validation notebooks (`a1/Untitled0 (1).ipynb`, `(2).ipynb`), and batch image augmentation integration (`a2/vit_aug.ipynb`).
 - **Relevant Files & Directories:** `skin cancer metaheriquest/Untitled0.ipynb`, `hpo_best_image_enhancement.json`, `Enhancement_HPO_sample_then_full-20251028T033052Z-1-001.zip`, `a1/`, `a2/vit_aug.ipynb` (`16` tracked files total at `dd67be13`).
 - **Evidence:** Commits `feeed526`, `da79fd4b`, `44545518`, and `dd67be13`; `hpo_best_image_enhancement.json` (`fitness_full = 2.13293759` recorded in `Untitled0.ipynb` over external `n.zip`).
@@ -159,10 +157,9 @@ Captures the project setup, initial stratified splitter (`split_dataset.py`), an
 
 ---
 
-### Milestone Candidate 2 (`M2`): CNN Baselines, Fine-Tuning & 20-Config Optimizer Benchmark
+### Milestone 2 (`v0.3.0`): CNN Architectures and Benchmarking
 
-- **Proposed Historical Tag:** `milestone/2025-12-20-cnn-benchmarking` *(SemVer alternative: `v0.3.0` pre-release)*
-- **Release Title:** `v0.3.0 — TensorFlow/Keras CNN Baselines, Fine-Tuning & 4-Optimizer Matrix (Historical Milestone — Nov–Dec 2025)`
+- **Published Semantic Tag & Release:** [`v0.3.0 — CNN Architectures and Benchmarking`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases/tag/v0.3.0) (`make_latest=false`, retrospective publication `2026-12-04`)
 - **Original Commit SHA:** `a7e0e827d438b9f9cba7d1e60aa2c5ea85aec838`
 - **Original Commit Date:** `2025-12-20 15:10:00 +0530` (spanning `25` commits from `8e0787fa` on `2025-11-06` through `a7e0e827` on `2025-12-20`)
 - **Features Actually Introduced:**
@@ -205,10 +202,9 @@ Completes systematic TensorFlow/Keras CNN experimentation across 6 backbones, 2 
 
 ---
 
-### Milestone Candidate 3 (`M3`): Attention Mechanisms (`CBAM`, `ResNet-CBAM`), `Swin Transformer` & `DermaViT`
+### Milestone 3 (`v0.4.0`): Attention Mechanisms and Swin Transformer
 
-- **Proposed Historical Tag:** `milestone/2026-01-04-attention-swin` *(SemVer alternative: `v0.4.0` pre-release)*
-- **Release Title:** `v0.4.0 — CBAM Attention, ResNet-CBAM & Swin Transformer Exploration (Historical Milestone — Dec 2025–Jan 2026)`
+- **Published Semantic Tag & Release:** [`v0.4.0 — Attention Mechanisms and Swin Transformer`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases/tag/v0.4.0) (`make_latest=false`, retrospective publication `2026-12-04`)
 - **Original Commit SHA:** `0d701f31df380476c3fc54344458efd540d0685f`
 - **Original Commit Date:** `2026-01-04 16:30:00 +0530` (spanning `8` commits from `8cf52a06` on `2025-12-23` through `0d701f31` on `2026-01-04`; key Swin commit `82f6169b` on `2026-01-02`)
 - **Features Actually Introduced:**
@@ -246,10 +242,9 @@ Marks the transition from TF/Keras CNN benchmarks to PyTorch spatial/channel att
 
 ---
 
-### Milestone Candidate 4 (`M4`): 14-Class (37k Corpus) Scaling (`Meta-ViT`)
+### Milestone 4 (`v0.5.0`): Multi-Class Dermatological Classification
 
-- **Proposed Historical Tag:** `milestone/2026-01-15-multiclass-37k` *(SemVer alternative: `v0.5.0` pre-release)*
-- **Release Title:** `v0.5.0 — 14-Class 37k Multi-Class Scaling & Meta-ViT (Historical Milestone — Jan 2026)`
+- **Published Semantic Tag & Release:** [`v0.5.0 — Multi-Class Dermatological Classification`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases/tag/v0.5.0) (`make_latest=false`, retrospective publication `2026-12-04`)
 - **Original Commit SHA:** `6b95b446a3524e8a10341fb2d71557d16ef99d35`
 - **Original Commit Date:** `2026-01-15 16:30:00 +0530` (spanning `6` commits from `70ea3b57` on `2026-01-05` through `6b95b446` on `2026-01-15`)
 - **Features Actually Introduced:** Six multi-class `vit_base_patch16_224` notebooks (`skin_meta.ipynb`, `vit_aug_algo.ipynb`, `vit_algo.ipynb`, `vit.ipynb`, `meta_vit_fun.ipynb`, `meta_vit.ipynb`) + compressed evaluation result archives scaling across `14` lesion and viral classes (`36,656` total external images in `n.zip`, `29,322` train / `7,334` val), progressing from `89.86%` to `91.11%` val accuracy (`0.9915` Macro AUC) using differential learning rates and `WeightedRandomSampler`.
@@ -284,10 +279,9 @@ Scales dermatological classification from binary lesions to a 14-class, 36,656-i
 
 ---
 
-### Milestone Candidate 5 (`M5`): Progressive Binary Vision Transformer Track (`VIT/`)
+### Milestone 5 (`v0.6.0`): Vision Transformer Experiments
 
-- **Proposed Historical Tag:** `milestone/2026-02-10-vit-progression` *(SemVer alternative: `v0.6.0` pre-release)*
-- **Release Title:** `v0.6.0 — Progressive Binary ViT Experiments & PyTorch Checkpoint (Historical Milestone — Jan–Feb 2026)`
+- **Published Semantic Tag & Release:** [`v0.6.0 — Vision Transformer Experiments`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases/tag/v0.6.0) (`make_latest=false`, retrospective publication `2026-12-04`)
 - **Original Commit SHA:** `7494be6c30009e6de8290d3a837f894e5501e980`
 - **Original Commit Date:** `2026-02-10 17:15:00 +0530` (spanning `17` commits from `83192d17` on `2026-01-17` through `7494be6c` on `2026-02-10`)
 - **Features Actually Introduced:**
@@ -325,10 +319,9 @@ Completes the 22-directory progressive Vision Transformer optimization series un
 
 ---
 
-### Milestone Candidate 6 (`M6`): Inference Prototypes, Web UI & Initial Technical README
+### Milestone 6 (`v0.7.0`): Initial Inference Prototype
 
-- **Proposed Historical Tag:** `milestone/2026-02-25-inference-prototype` *(SemVer alternative: `v0.7.0` pre-release)*
-- **Release Title:** `v0.7.0 — CLI & Flask Inference Prototypes and Initial README (Historical Milestone — Feb 2026)`
+- **Published Semantic Tag & Release:** [`v0.7.0 — Initial Inference Prototype`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases/tag/v0.7.0) (`make_latest=false`, retrospective publication `2026-12-04`)
 - **Original Commit SHA:** `7bb9c2d96a1a72b0d73008cc744e85524a693184`
 - **Original Commit Date:** `2026-02-25 16:00:00 +0530` (spanning `12` commits from `c98a1be0` on `2026-02-11` through `7bb9c2d9` on `2026-02-25`)
 - **Features Actually Introduced:**
@@ -376,38 +369,16 @@ Adds the first CLI prediction tools (`skin cancer checker/`), local PyTorch/Flas
 
 ---
 
-## 6. Recommended Release History Strategy & Publication Order
+## 6. Implemented Semantic Versioning & CI Architecture
 
-Because `v1.0.0` is already published and `.github/workflows/release.yml` runs `python scripts/validate_repo.py` on every `v*` tag push, there are **two valid strategies**. Pick one explicitly before creating any tags:
+Historical releases `v0.2.0` through `v0.7.0` were published chronologically on `2026-12-04` using `make_latest=false` alongside the existing `v1.0.0` Latest release:
 
-### Option A — Recommended: Annotated Non-`v*` Milestone Tags + Release Timeline Table (Zero CI Breakage, Clean SemVer)
-
-Create annotated milestone tags (e.g., `milestone/2025-11-04-metaheuristic-hpo` .. `milestone/2026-02-25-inference-prototype`) pointing to the verified historical commits above, and document the full chronology in `README.md` / `CHANGELOG.md` / `docs/development/releases.md`:
-
-- **Why this is cleaner than retroactive `v0.x` GitHub Releases:**
-  1. **Zero misleading dates on `/releases`:** GitHub Releases will not list `v0.x.0` items stamped *"December 2026"* *above* `v1.0.0`.
-  2. **Zero GitHub Actions failures:** Tags matching `milestone/*` do **not** match `tags: ["v*"]` in `.github/workflows/release.yml`, so `validate-release` will not fail on missing `scripts/validate_repo.py`.
-  3. **Clean forward SemVer sequence:** GitHub Releases remains strictly `v1.0.0` (Latest) -> future `v1.1.0`, `v1.2.0`, etc., matching mature open-source SemVer discipline.
-
-### Option B — If Retroactive `v0.x.0` GitHub Releases Are Desired on `/releases`
-
-If you specifically want clickable `v0.2.0`–`v0.7.0` entries visible on the GitHub Releases page (e.g., as pre-release historical checkpoints leading up to `v1.0.0`):
-
-1. **Pre-requisite CI Guard (Mandatory First Step on `main`):** Update `.github/workflows/release.yml` on `main` so historical tags lacking `scripts/validate_repo.py` do not fail red (note: workflow files run from the checked-out historical tag on `push: tags`, OR trigger via `workflow_dispatch` on `main` — actually, GitHub Actions reads `.github/workflows/release.yml` **from the pushed tag ref itself** on `push: tags`! Since commits `9c217017`..`7bb9c2d9` have **no `.github/workflows/release.yml` file at all**, pushing a `v0.x.0` tag to an older commit will **NOT** run `release.yml` on `push: tags`, **HOWEVER** `release: types: [published]` reads `release.yml` from `default_branch` (`main`) when `target_commitish` isn't checked out OR checks out `refs/tags/v0.x.0` where `scripts/validate_repo.py` is absent!).
-   - Therefore, in `.github/workflows/release.yml` on `main`, guard `python scripts/validate_repo.py` with `if [ -f scripts/validate_repo.py ]; then python scripts/validate_repo.py; else echo "Historical pre-validator tag; skipping."; fi`.
-2. **Strict Publication Order & Flags:**
-   Publish chronologically from oldest to newest (`v0.2.0` -> `v0.3.0` -> `v0.4.0` -> `v0.5.0` -> `v0.6.0` -> `v0.7.0`), **always passing `--prerelease` and `--latest=false`**, and never touching `v1.0.0`:
+1. **Workflow Compatibility ([`.github/workflows/release.yml`](.github/workflows/release.yml)):** Updated on `main` (`edd9c7eb9b53211dd959bf16e191629aba30feca`) so modern tags run `python scripts/validate_repo.py` mandatorily, whereas historical pre-validator tags (`v0.2.0`–`v0.7.0`) log an explicit skip notice and execute `python -m compileall -q .` fallback syntax checks.
+2. **Chronological Publication Sequence (`make_latest=false`):**
    1. `v0.2.0` -> `dd67be13242922168e6b33a87c0f3dcc5cf300af` (`2025-11-04`)
    2. `v0.3.0` -> `a7e0e827d438b9f9cba7d1e60aa2c5ea85aec838` (`2025-12-20`)
    3. `v0.4.0` -> `0d701f31df380476c3fc54344458efd540d0685f` (`2026-01-04`)
    4. `v0.5.0` -> `6b95b446a3524e8a10341fb2d71557d16ef99d35` (`2026-01-15`)
    5. `v0.6.0` -> `7494be6c30009e6de8290d3a837f894e5501e980` (`2026-02-10`)
    6. `v0.7.0` -> `7bb9c2d96a1a72b0d73008cc744e85524a693184` (`2026-02-25`)
-3. **Accept Tradeoff:** GitHub Releases will still render their publication date as the 2026 date when you create them, and list them chronologically above `v1.0.0` (while `v1.0.0` keeps the `Latest` badge as long as `--latest=false` and `--prerelease` are used on every `v0.x.0`).
-
----
-
-## 7. Next Steps (Awaiting Approval)
-
-1. Review the verified milestone table above and confirm whether you prefer **Option A** (annotated `milestone/*` tags + release timeline docs, keeping GitHub Releases clean with `v1.0.0` first) or **Option B** (retroactive `--prerelease` `v0.2.0`–`v0.7.0` GitHub Releases with explicit historical date notices and CI guard).
-2. Confirm whether `HISTORICAL_RELEASE_ROADMAP.md` should remain untracked locally, be committed to `main` (for instance under `docs/development/`), or be folded into `CHANGELOG.md` and `docs/development/releases.md` ahead of a future `v1.1.0` update.
+3. **Latest Release Protection & Date Transparency:** `v1.0.0` (`f14e1b56faa67d239a5ffc6d1bebf498030bab8d`) remains unchanged and designated `Latest`. Every retrospective `0.x` release explicitly states both its original Git commit date and its retrospective `2026-12-04` publication date.
