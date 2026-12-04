@@ -334,28 +334,41 @@ A **published patent application** is associated with this skin cancer classific
 
 ## Releases
 
-> **Release Status:** No formal GitHub Release has been published yet (`git tag -l` is empty). A latest-release badge is intentionally omitted until `v1.0.0` clears the first-release readiness gate.
+> **Latest Published Release:** **[`v1.0.0 — Initial Research Release`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases/tag/v1.0.0)** (`2026-12-04`, commit `f14e1b56faa67d239a5ffc6d1bebf498030bab8d`), including verified TorchScript artifact `scripted_mobilenet_v3.pt` (`mobilenet_v3_large_256`) and SHA-256 manifest `checksums-v1.0.0.txt`.
 
 - **GitHub Releases:** [github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases)
-- **Git Tags:** [github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/tags](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/tags)
+- **v1.0.0 Official Release:** [`releases/tag/v1.0.0`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases/tag/v1.0.0)
+- **All Tags (Including `milestone/*` Historical Tags):** [github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/tags](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/tags)
+- **Development Timeline & Release Strategy:** [docs/development/releases.md](docs/development/releases.md)
+- **Historical Git Audit Roadmap:** [HISTORICAL_RELEASE_ROADMAP.md](HISTORICAL_RELEASE_ROADMAP.md)
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)
-- **Versioning Policy, Roadmap & Readiness Criteria:** [docs/development/releases.md](docs/development/releases.md)
+
+### Chronological Evolution (`Oct 2025` – `Dec 2026`)
+To preserve genuine project history without fabricating retroactive release dates, earlier research phases are marked with **annotated historical Git milestone tags (`milestone/*`)** pointing to their original commits (not published as separate GitHub Releases), while official SemVer GitHub Releases begin at **`v1.0.0`**:
+
+- [`milestone/2025-11-04-metaheuristic-hpo`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/tree/milestone/2025-11-04-metaheuristic-hpo) (`2025-11-04`, `dd67be13`) — Workspace setup, initial `split_dataset.py`, and hybrid `PSO -> GWO -> WOA -> GA -> HHO` enhancement HPO.
+- [`milestone/2025-12-20-cnn-benchmarking`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/tree/milestone/2025-12-20-cnn-benchmarking) (`2025-12-20`, `a7e0e827`) — TF/Keras CNN baselines, fine-tuning, EarlyStopping, `20`-config optimizer matrix, and `best_mobilenetv3large_model.keras`.
+- [`milestone/2026-01-04-attention-swin`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/tree/milestone/2026-01-04-attention-swin) (`2026-01-04`, `0d701f31`) — `CBAM` / `ResNet50+CBAM`, `Swin Transformer + AMP`, and domain ViT experiments.
+- [`milestone/2026-01-15-multiclass-37k`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/tree/milestone/2026-01-15-multiclass-37k) (`2026-01-15`, `6b95b446`) — `14`-class, `36,656`-image `Meta-ViT` scaling (`n.zip`).
+- [`milestone/2026-02-10-vit-progression`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/tree/milestone/2026-02-10-vit-progression) (`2026-02-10`, `7494be6c`) — `22`-directory binary ViT optimization series (`VIT/`) and `final_vit_pytorch.pt` (`mobilenet_v3_large`).
+- [`milestone/2026-02-25-inference-prototype`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/tree/milestone/2026-02-25-inference-prototype) (`2026-02-25`, `7bb9c2d9`) — Legacy CLI predictors, Flask `server.py` + `d1`/`d2`/`d5`/`df` prototypes, and initial `README.md`.
+- [**`v1.0.0 — Initial Research Release`**](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases/tag/v1.0.0) (`2026-12-04`, `f14e1b56`) — Apache-2.0 licensing, security hardening, preprocessing parity, reproducibility tooling, and verified release assets.
 
 ### Semantic Versioning
-Published releases will follow Semantic Versioning (`vMAJOR.MINOR.PATCH`, plus `-alpha.N` / `-beta.N` / `-rc.N` pre-releases where appropriate):
-- **`v1.0.0`:** First stable public research release after licensing, dependency consistency, and baseline checkpoint verification.
+Published GitHub Releases follow Semantic Versioning (`vMAJOR.MINOR.PATCH`, plus `-alpha.N` / `-beta.N` / `-rc.N` pre-releases where appropriate):
+- **`v1.0.0`:** First official stable public research release (`2026-12-04`).
 - **`v1.X.0` (`MINOR`):** New verified research tracks, attention/enhancement methodologies, dataset protocols, or non-breaking tooling.
 - **`v1.X.Y` (`PATCH`):** Bug fixes, reproducibility errata, dependency patches, and documentation fixes.
 - **`v2.0.0` (`MAJOR`):** Breaking architectural, API, label-schema, or checkpoint format changes.
 
 ### Obtaining a Release or Current Development State
-Once `v1.0.0` (or another tag) is published, download GitHub's generated source archive from the [Releases page](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases) or clone a specific tag:
+Download verified `v1.0.0` release assets and source archives from the [`v1.0.0` release page](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases/tag/v1.0.0) or clone the published release tag:
 
 ```bash
-# Clone a published release tag (example once v1.0.0 is released)
+# Clone the official published v1.0.0 release
 git clone --branch v1.0.0 --depth 1 https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project.git
 
-# Current unreleased development snapshot on main
+# Current development snapshot on main
 git clone https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project.git
 ```
 

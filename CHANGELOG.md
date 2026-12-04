@@ -2,11 +2,18 @@
 
 All notable changes to this project are documented here.
 
-> **Release Status:** No formal GitHub Release has been published yet (`git tag -l` is empty). All historical research commits, model experiments, inference prototypes, and documentation updates prior to `v1.0.0` are tracked strictly under `[Unreleased]`. Future published releases follow [Semantic Versioning](docs/development/releases.md#1-semantic-versioning-strategy).
+> **Release Status:** **`v1.0.0 — Initial Research Release`** is published as the first official GitHub Release (`2026-12-04`, [`releases/tag/v1.0.0`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases/tag/v1.0.0)). Earlier development phases (`2025-10-03` – `2026-02-25`) are preserved via annotated Git milestone tags (`milestone/*`) documented in [docs/development/releases.md](docs/development/releases.md) and [HISTORICAL_RELEASE_ROADMAP.md](HISTORICAL_RELEASE_ROADMAP.md), rather than retroactive `v0.x` releases. Published releases follow [Semantic Versioning](docs/development/releases.md#3-semantic-versioning-strategy).
 
 ---
 
 ## [Unreleased]
+
+### Documentation
+- Added annotated historical Git milestone tags (`milestone/2025-11-04-metaheuristic-hpo`, `milestone/2025-12-20-cnn-benchmarking`, `milestone/2026-01-04-attention-swin`, `milestone/2026-01-15-multiclass-37k`, `milestone/2026-02-10-vit-progression`, `milestone/2026-02-25-inference-prototype`) and documented the chronological Oct 2025 – Dec 2026 evolution in [docs/development/releases.md](docs/development/releases.md), [README.md](README.md), and [HISTORICAL_RELEASE_ROADMAP.md](HISTORICAL_RELEASE_ROADMAP.md) while keeping `v1.0.0` untouched.
+
+---
+
+## [v1.0.0] - 2026-12-04
 
 ### Added
 - Committed root [LICENSE](LICENSE) (`Apache License 2.0`, `Copyright 2026 Kshama Mishra`) and [NOTICE](NOTICE) (Apache-2.0 Section 4(d) attribution and third-party dependency notices).
