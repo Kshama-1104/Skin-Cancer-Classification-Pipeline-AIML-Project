@@ -13,6 +13,7 @@ from inference_utils import (
     resolve_server_bind,
     safe_load_checkpoint,
     validate_image_extension,
+    verify_file_sha256,
 )
 
 
@@ -27,13 +28,16 @@ def load_model(model_path: str) -> torch.nn.Module:
     if not os.path.exists(model_path):
         raise FileNotFoundError(f"Model file not found: {model_path}")
 
+    expected_sha256 = os.environ.get("MODEL_SHA256")
+    if expected_sha256:
+        verify_file_sha256(model_path, expected_sha256)
+
     # Prefer TorchScript archives for deployment
     try:
         scripted = torch.jit.load(model_path, map_location=torch.device("cpu"))
         scripted.eval()
         return scripted
     except Exception as jit_exc:
-        expected_sha256 = os.environ.get("MODEL_SHA256")
         obj = safe_load_checkpoint(
             model_path,
             device=torch.device("cpu"),

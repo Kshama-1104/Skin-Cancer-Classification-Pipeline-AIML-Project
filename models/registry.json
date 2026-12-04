@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "default_model_id": "mobilenet_v3_large_vit8788",
+  "models": [
+    {
+      "model_id": "mobilenet_v3_large_vit8788",
+      "display_name": "MobileNetV3-Large (Binary Skin Lesion Classifier)",
+      "version": "1.0.0",
+      "architecture": "mobilenet_v3_large_256",
+      "backend": "pytorch_state_dict",
+      "num_classes": 2,
+      "labels": ["benign", "malignant"],
+      "checkpoint_path": "VIT/vit-87.88%/final_vit_pytorch.pt",
+      "expected_sha256": "5768d0cc2816a752db522cbae0216f22b48907f0c521004efc3c274a023b0589",
+      "preprocess": {
+        "image_size": 224,
+        "resize_size": 256,
+        "mode": "resize_crop",
+        "normalize_mode": "imagenet",
+        "mean": [0.485, 0.456, 0.406],
+        "std": [0.229, 0.224, 0.225]
+      },
+      "notes": "Verified 312-key torchvision.models.mobilenet_v3_large state_dict (960->256->2 head) stored under VIT/vit-87.88%/final_vit_pytorch.pt; not a ViT model."
+    },
+    {
+      "model_id": "scripted_mobilenet_v3_v1",
+      "display_name": "MobileNetV3-Large TorchScript Release Binary (v1.0.0)",
+      "version": "1.0.0",
+      "architecture": "mobilenet_v3_large_256",
+      "backend": "torchscript",
+      "num_classes": 2,
+      "labels": ["benign", "malignant"],
+      "checkpoint_path": "models/scripted_mobilenet_v3.pt",
+      "expected_sha256": "0b3587b54eba1e30be58ae0b3c2f8b37fb31bdca7c3163305c42fbc405bb9371",
+      "preprocess": {
+        "image_size": 224,
+        "resize_size": 256,
+        "mode": "resize_crop",
+        "normalize_mode": "imagenet",
+        "mean": [0.485, 0.456, 0.406],
+        "std": [0.229, 0.224, 0.225]
+      },
+      "notes": "Release TorchScript binary downloadable from GitHub Release v1.0.0; verify label order against training data before interpreting class names."
+    },
+    {
+      "model_id": "keras_mobilenetv3_sgd",
+      "display_name": "MobileNetV3Large-SGD (Keras 3 Checkpoint)",
+      "version": "0.3.0",
+      "architecture": "keras_mobilenet_v3_large",
+      "backend": "keras",
+      "num_classes": 2,
+      "labels": ["benign", "malignant"],
+      "checkpoint_path": "5 models with 4 optimizers/MobileNetV3Large-SGD/best_mobilenetv3large_model.keras",
+      "expected_sha256": "57d9cb3218838e9c18a64b17f89d025d664ff1b48ad06d105452cadb1efd4240",
+      "preprocess": {
+        "image_size": 224,
+        "resize_size": 224,
+        "mode": "direct_resize",
+        "normalize_mode": "unit",
+        "mean": [0.485, 0.456, 0.406],
+        "std": [0.229, 0.224, 0.225]
+      },
+      "notes": "Requires TensorFlow >= 2.16.0 (Keras 3) runtime; fails closed when TensorFlow is not installed."
+    }
+  ]
+}
