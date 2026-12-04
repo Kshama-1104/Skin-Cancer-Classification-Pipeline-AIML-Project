@@ -55,3 +55,6 @@ Desktop.ini
 .env
 .env.*
 !.env.example
+
+# Generated local experiment outputs
+outputs/
