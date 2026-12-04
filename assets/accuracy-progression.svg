@@ -20,11 +20,11 @@
   <!-- Title -->
   <text x="700" y="40" font-family="'Segoe UI', Arial, sans-serif" font-size="28" font-weight="bold" 
         fill="#1e293b" text-anchor="middle">
-    Vision Transformer (ViT) Accuracy Progression
+    Vision Transformer (ViT) Validation Accuracy Progression
   </text>
   <text x="700" y="70" font-family="'Segoe UI', Arial, sans-serif" font-size="16" 
         fill="#64748b" text-anchor="middle">
-    19 Iterations: 87.42% → 97.70% (+10.28% improvement)
+    Code-Verified Notebooks: 87.42% (d.zip) -> 92.58% (d.zip) -> 96.21% (edited.zip)
   </text>
   
   <!-- Grid lines -->
@@ -63,7 +63,7 @@
   <!-- ViT-14: 92.58 → y=247.0 -->
   <!-- ViT-15: 95.45 → y=161.5 -->
   <!-- ViT-16: 95.76 → y=152.2 -->
-  <!-- ViT-17: 96.06 → y:143.2 -->
+  <!-- ViT-17: 96.06 → y=143.2 -->
   <!-- ViT-19: 97.70 → y=94 -->
   
   <!-- Line path -->
@@ -93,7 +93,7 @@
   <circle cx="1030" cy="152.2" r="5" fill="#f093fb"/>
   <circle cx="1090" cy="143.2" r="5" fill="#f093fb"/>
   
-  <!-- Highlight final point -->
+  <!-- Highlight final point (plot-only artifact) -->
   <circle cx="1210" cy="94" r="10" fill="#f5576c" filter="url(#glow)"/>
   <circle cx="1210" cy="94" r="6" fill="white"/>
   
@@ -103,26 +103,26 @@
   <text x="550" y="445" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="middle">8</text>
   <text x="790" y="445" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="middle">12</text>
   <text x="970" y="445" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="middle">15</text>
-  <text x="1210" y="445" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="middle">19</text>
+  <text x="1210" y="445" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="middle">Plot-Only</text>
   
   <!-- Axis labels -->
   <text x="700" y="480" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="bold" 
         fill="#475569" text-anchor="middle">
-    Iteration Number
+    Iteration Index (VIT/ Track Folders)
   </text>
   
   <text x="30" y="270" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="bold" 
         fill="#475569" text-anchor="middle" transform="rotate(-90, 30, 270)">
-    Accuracy (%)
+    Validation Accuracy (%)
   </text>
   
   <!-- Annotations -->
-  <g transform="translate(1210, 80)">
-    <rect x="-80" y="-30" width="160" height="50" rx="5" fill="white" stroke="#f5576c" stroke-width="2"/>
-    <text x="0" y="-8" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="bold" 
-          fill="#f5576c" text-anchor="middle">ViT-19 ⭐</text>
-    <text x="0" y="10" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="bold" 
-          fill="#1e293b" text-anchor="middle">97.70%</text>
+  <g transform="translate(1180, 80)">
+    <rect x="-110" y="-30" width="220" height="50" rx="5" fill="white" stroke="#f5576c" stroke-width="2"/>
+    <text x="0" y="-8" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" 
+          fill="#f5576c" text-anchor="middle">vit-97.70% (Plot-Only)</text>
+    <text x="0" y="10" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" 
+          fill="#1e293b" text-anchor="middle">645/660 (No .ipynb)</text>
   </g>
   
   <!-- Milestone boxes -->

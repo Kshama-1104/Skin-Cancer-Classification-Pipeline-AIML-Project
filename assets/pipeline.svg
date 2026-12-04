@@ -32,9 +32,9 @@
     <text x="100" y="35" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="bold" 
           fill="white" text-anchor="middle">Data Collection</text>
     <text x="100" y="60" font-family="'Segoe UI', Arial, sans-serif" font-size="14" 
-          fill="white" text-anchor="middle">40,297 Images</text>
+          fill="white" text-anchor="middle">3,297 &amp; 36,656 Imgs</text>
     <text x="100" y="80" font-family="'Segoe UI', Arial, sans-serif" font-size="14" 
-          fill="white" text-anchor="middle">14 Classes</text>
+          fill="white" text-anchor="middle">2 &amp; 14 Classes</text>
   </g>
   
   <!-- Arrow 1 -->
@@ -51,9 +51,9 @@
     <text x="100" y="35" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="bold" 
           fill="white" text-anchor="middle">Preprocessing</text>
     <text x="100" y="60" font-family="'Segoe UI', Arial, sans-serif" font-size="13" 
-          fill="white" text-anchor="middle">Resize: 224×224</text>
+          fill="white" text-anchor="middle">Resize 256 / Crop 224</text>
     <text x="100" y="80" font-family="'Segoe UI', Arial, sans-serif" font-size="13" 
-          fill="white" text-anchor="middle">Normalization</text>
+          fill="white" text-anchor="middle">ImageNet / Keras Norm</text>
   </g>
   
   <!-- Arrow 2 -->
@@ -63,11 +63,11 @@
   <g transform="translate(700, 120)">
     <rect x="0" y="0" width="200" height="100" rx="10" fill="url(#grad1)" filter="url(#shadow)"/>
     <text x="100" y="35" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="bold" 
-          fill="white" text-anchor="middle">Augmentation</text>
+          fill="white" text-anchor="middle">Enhancement HPO</text>
     <text x="100" y="60" font-family="'Segoe UI', Arial, sans-serif" font-size="13" 
-          fill="white" text-anchor="middle">Rotation, Flip</text>
+          fill="white" text-anchor="middle">PSO-GWO-WOA-GA-HHO</text>
     <text x="100" y="80" font-family="'Segoe UI', Arial, sans-serif" font-size="13" 
-          fill="white" text-anchor="middle">50,000+ Samples</text>
+          fill="white" text-anchor="middle">36,656 Corpus Eval</text>
   </g>
   
   <!-- Arrow 3 -->
@@ -79,9 +79,9 @@
     <text x="100" y="35" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="bold" 
           fill="white" text-anchor="middle">Data Split</text>
     <text x="100" y="60" font-family="'Segoe UI', Arial, sans-serif" font-size="13" 
-          fill="white" text-anchor="middle">Train: 70%</text>
+          fill="white" text-anchor="middle">Historical: 80/20 &amp; 70/30</text>
     <text x="100" y="80" font-family="'Segoe UI', Arial, sans-serif" font-size="13" 
-          fill="white" text-anchor="middle">Val: 15% | Test: 15%</text>
+          fill="white" text-anchor="middle">CLI Test Split Supported</text>
   </g>
   
   <!-- Arrow down from center -->
@@ -123,10 +123,10 @@
   <path d="M 700,480 L 700,520" stroke="#64748b" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
   
   <!-- Stage 6: Evaluation -->
-  <g transform="translate(600, 540)">
-    <rect x="0" y="0" width="200" height="50" rx="10" fill="url(#grad3)" filter="url(#shadow)"/>
-    <text x="100" y="33" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="bold" 
-          fill="white" text-anchor="middle">Best: 97.70% Accuracy ⭐</text>
+  <g transform="translate(560, 540)">
+    <rect x="0" y="0" width="280" height="50" rx="10" fill="url(#grad3)" filter="url(#shadow)"/>
+    <text x="140" y="32" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="bold" 
+          fill="white" text-anchor="middle">Peak Code Val Acc: 96.21% (ViT)</text>
   </g>
   
   <!-- Side annotations -->

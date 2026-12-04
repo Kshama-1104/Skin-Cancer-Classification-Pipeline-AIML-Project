@@ -1,13 +1,27 @@
-from flask import Flask, request, jsonify, send_file
-from flask_cors import CORS
-import torch
-from PIL import Image
-import torchvision.transforms as transforms
-import timm
-import io
-import os
 from datetime import datetime
+import io
 import logging
+import os
+import sys
+
+from flask import Flask, jsonify, request, send_file
+from flask_cors import CORS
+from PIL import Image
+import torch
+
+PARENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PARENT_DIR not in sys.path:
+    sys.path.insert(0, PARENT_DIR)
+
+from inference_utils import (  # noqa: E402
+    is_valid_skin_image,
+    load_timm_classifier,
+    preprocess_pil_image,
+    resolve_preprocess_config,
+    resolve_server_bind,
+    validate_image_extension,
+)
+
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024  # 16 MB max upload
@@ -17,177 +31,129 @@ CORS(app)
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Configuration
-NUM_CLASSES = 2
-MODEL_PATH = os.environ.get('MODEL_PATH', 'model.pt')
+NUM_CLASSES = int(os.environ.get("NUM_CLASSES", 2))
+MODEL_PATH = os.environ.get("MODEL_PATH", "model.pt")
+MODEL_NAME = os.environ.get("MODEL_NAME", "vit_base_patch16_224")
+MODEL_SHA256 = os.environ.get("MODEL_SHA256")
+ALLOWED_EXTENSIONS = ("png", "jpg", "jpeg")
 
-# Load model
-device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-logger.info(f"Using device: {device}")
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+logger.info("Using device: %s", device)
+
+PREPROCESS_CFG = resolve_preprocess_config(default_image_size=224, default_mode="resize_crop")
 
 try:
-    logger.info("Loading model for app1...")
-    model = timm.create_model('vit_base_patch16_224', pretrained=False, num_classes=NUM_CLASSES)
-
-    try:
-        state_dict = torch.load(MODEL_PATH, map_location=device, weights_only=True)
-    except TypeError:
-        state_dict = torch.load(MODEL_PATH, map_location=device)
-
-    if isinstance(state_dict, dict):
-        if 'model_state_dict' in state_dict:
-            model.load_state_dict(state_dict['model_state_dict'])
-        elif 'state_dict' in state_dict:
-            model.load_state_dict(state_dict['state_dict'])
-        else:
-            model.load_state_dict(state_dict)
-    else:
-        model = state_dict
-
-    model.to(device)
-    model.eval()
-    logger.info("Model loaded successfully in app1!")
-
-except Exception as e:
-    logger.error(f"Error loading model: {e}")
-    logger.error("Please ensure 'model.pt' is in the same directory")
+    logger.info("Loading model (%s) for app1 from %s...", MODEL_NAME, MODEL_PATH)
+    model, MODEL_NAME = load_timm_classifier(
+        model_path=MODEL_PATH,
+        num_classes=NUM_CLASSES,
+        device=device,
+        model_name=MODEL_NAME,
+        expected_sha256=MODEL_SHA256,
+    )
+    logger.info("Model loaded successfully in app1.")
+except Exception as exc:
+    logger.error("Error loading model: %s", exc)
+    logger.error("Ensure MODEL_PATH points to a valid state_dict compatible with %s", MODEL_NAME)
     raise
 
-# Image preprocessing
-transform = transforms.Compose([
-    transforms.Resize((224, 224)),
-    transforms.ToTensor(),
-    transforms.Normalize(mean=[0.485, 0.456, 0.406],
-                       std=[0.229, 0.224, 0.225])
-])
 
-def is_valid_skin_image(image):
-    try:
-        if image.mode != 'RGB':
-            image = image.convert('RGB')
-        img_array = list(image.getdata())
-        if len(set(img_array[:100])) < 10:
-            return False
-        width, height = image.size
-        if width < 50 or height < 50:
-            return False
-        return True
-    except:
-        return False
-
-@app.route('/')
+@app.route("/")
 def index():
-    if os.path.exists('index1.html'):
-        return send_file('index1.html')
-    else:
-        return jsonify({
-            'message': 'Skin Cancer Detection API (app1)',
-            'version': '1.0',
-            'status': 'running',
-            'endpoints': {
-                '/': 'Serves web interface',
-                '/health': 'Health check (GET)',
-                '/predict': 'Image prediction (POST)'
-            }
-        })
+    if os.path.exists("index1.html"):
+        return send_file("index1.html")
+    return jsonify(
+        {
+            "message": "Skin Cancer Detection API (app1)",
+            "version": "1.0",
+            "status": "running",
+            "endpoints": {"/": "Serves web interface", "/health": "Health check (GET)", "/predict": "Image prediction (POST)"},
+        }
+    )
 
-@app.route('/predict', methods=['POST'])
+
+@app.route("/predict", methods=["POST"])
 def predict():
     try:
-        if 'image' not in request.files:
-            return jsonify({'error': 'No image provided'}), 400
+        if "image" not in request.files:
+            return jsonify({"error": "No image provided"}), 400
 
-        image_file = request.files['image']
-        if image_file.filename == '':
-            return jsonify({'error': 'No file selected'}), 400
+        image_file = request.files["image"]
+        if not image_file or image_file.filename == "":
+            return jsonify({"error": "No file selected"}), 400
 
-        allowed_extensions = {'png', 'jpg', 'jpeg'}
-        file_ext = image_file.filename.rsplit('.', 1)[1].lower() if '.' in image_file.filename else ''
-        if file_ext not in allowed_extensions:
-            return jsonify({'error': 'Invalid file type. Only PNG, JPG, JPEG allowed'}), 400
+        if validate_image_extension(image_file.filename, ALLOWED_EXTENSIONS) is None:
+            return jsonify({"error": "Invalid file type. Only PNG, JPG, JPEG allowed"}), 400
 
-        logger.info(f"Processing image (app1): {image_file.filename}")
+        logger.info("Processing image (app1): %s", image_file.filename)
+        try:
+            image = Image.open(io.BytesIO(image_file.read()))
+            image.load()
+        except Exception as exc:
+            return jsonify({"error": f"Invalid image data: {exc}"}), 400
 
-        image = Image.open(io.BytesIO(image_file.read())).convert('RGB')
+        if not is_valid_skin_image(image, min_size=50, min_unique_colors=10, downsample_for_check=False):
+            return jsonify(
+                {
+                    "success": True,
+                    "timestamp": datetime.now().isoformat(),
+                    "cancer_percentage": 0.0,
+                    "message": "Image does not appear to be a valid skin lesion image",
+                    "disclaimer": "This is a preliminary screening tool. Always consult a qualified healthcare professional for diagnosis.",
+                }
+            )
 
-        if not is_valid_skin_image(image):
-            logger.info("Image doesn't appear to be a valid skin lesion image")
-            return jsonify({
-                'success': True,
-                'timestamp': datetime.now().isoformat(),
-                'cancer_percentage': 0.0,
-                'message': 'Image does not appear to be a valid skin lesion image',
-                'disclaimer': 'This is a preliminary screening tool. Always consult a qualified healthcare professional for diagnosis.'
-            })
-
-        image_tensor = transform(image).unsqueeze(0).to(device)
+        image_tensor = preprocess_pil_image(image, PREPROCESS_CFG).to(device)
         with torch.no_grad():
             outputs = model(image_tensor)
             probabilities = torch.nn.functional.softmax(outputs, dim=1)
 
         cancer_percentage = float(probabilities[0][1].item() * 100)
-
         max_prob = float(torch.max(probabilities).item())
         if max_prob < 0.55:
-            logger.info("Low confidence prediction - possibly invalid image")
             cancer_percentage = 0.0
-            message = 'Unable to confidently analyze this image. Please ensure it is a clear photo of a skin lesion.'
+            message = "Unable to confidently analyze this image. Please ensure it is a clear photo of a skin lesion."
         else:
-            message = 'Analysis complete'
+            message = "Analysis complete"
 
-        result = {
-            'success': True,
-            'timestamp': datetime.now().isoformat(),
-            'cancer_percentage': round(cancer_percentage, 2),
-            'message': message,
-            'disclaimer': 'This is a preliminary screening tool. Always consult a qualified healthcare professional for diagnosis.'
-        }
+        return jsonify(
+            {
+                "success": True,
+                "timestamp": datetime.now().isoformat(),
+                "cancer_percentage": round(cancer_percentage, 2),
+                "message": message,
+                "disclaimer": "This is a preliminary screening tool. Always consult a qualified healthcare professional for diagnosis.",
+            }
+        )
+    except Exception as exc:
+        logger.error("Error during prediction: %s", exc, exc_info=True)
+        return jsonify({"success": False, "error": str(exc), "message": "An error occurred during image analysis"}), 500
 
-        logger.info("="*60)
-        logger.info("PREDICTION RESULT (app1)")
-        logger.info(f"Cancer Percentage: {cancer_percentage:.2f}%")
-        logger.info("="*60)
 
-        return jsonify(result)
-
-    except Exception as e:
-        logger.error(f"Error during prediction: {str(e)}", exc_info=True)
-        return jsonify({
-            'success': False,
-            'error': str(e),
-            'message': 'An error occurred during image analysis'
-        }), 500
-
-@app.route('/health', methods=['GET'])
+@app.route("/health", methods=["GET"])
 def health():
-    return jsonify({
-        'status': 'healthy',
-        'model_loaded': True,
-        'device': str(device),
-        'model_type': 'Vision Transformer (ViT)',
-        'timestamp': datetime.now().isoformat()
-    })
+    return jsonify(
+        {
+            "status": "healthy",
+            "model_loaded": True,
+            "device": str(device),
+            "model_type": MODEL_NAME,
+            "preprocess_mode": PREPROCESS_CFG.mode,
+            "timestamp": datetime.now().isoformat(),
+        }
+    )
+
 
 @app.errorhandler(404)
 def not_found(e):
-    return jsonify({'error': 'Endpoint not found'}), 404
+    return jsonify({"error": "Endpoint not found"}), 404
+
 
 @app.errorhandler(500)
 def server_error(e):
-    return jsonify({'error': 'Internal server error'}), 500
+    return jsonify({"error": "Internal server error"}), 500
 
-if __name__ == '__main__':
-    host = os.environ.get('HOST', '127.0.0.1')
-    port = int(os.environ.get('PORT', 5001))
-    debug = os.environ.get('FLASK_DEBUG', 'false').lower() == 'true'
-    print("\n" + "="*60)
-    print("🔬 SKIN CANCER DETECTION SYSTEM (app1)")
-    print("="*60)
-    print(f"📱 Device: {device}")
-    print(f"🧠 Model: Vision Transformer (ViT)")
-    print(f"🌐 Server: http://{host}:{port}")
-    print(f"📄 Interface: Open index1.html in your browser")
-    print("="*60 + "\n")
 
+if __name__ == "__main__":
+    host, port, debug = resolve_server_bind(default_port=5001)
     app.run(debug=debug, host=host, port=port)
-

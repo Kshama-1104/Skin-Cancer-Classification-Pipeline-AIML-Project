@@ -56,21 +56,19 @@
   <text x="130" y="255" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#64748b" text-anchor="end">94%</text>
   <text x="130" y="155" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#64748b" text-anchor="end">97%</text>
   
-  <!-- Bar 1: ViT-16 (97.70%) -->
+  <!-- Bar 1: ViT (96.21% on edited.zip) -->
   <!-- Scale: 85% = y:550, 97% = y:150, so 400px for 12% range -->
-  <!-- 97.70% → height = (97.70-85)*33.33 = 423.3px → y = 550-423.3 = 126.7 -->
+  <!-- 96.21% -> height = (96.21-85)*33.33 = 373.6px -> y = 550-373.6 = 176.4 -->
   <g transform="translate(230, 0)">
-    <rect x="-60" y="126.7" width="120" height="423.3" rx="8" fill="url(#bar1)" filter="url(#shadow)"/>
-    <text x="0" y="110" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="bold" 
-          fill="#f5576c" text-anchor="middle">97.70%</text>
+    <rect x="-60" y="176.4" width="120" height="373.6" rx="8" fill="url(#bar1)" filter="url(#shadow)"/>
+    <text x="0" y="160" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="bold" 
+          fill="#f5576c" text-anchor="middle">96.21%</text>
     <text x="0" y="585" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="bold" 
-          fill="#1e293b" text-anchor="middle">Vision</text>
+          fill="#1e293b" text-anchor="middle">Vision Transformer</text>
     <text x="0" y="605" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="bold" 
-          fill="#1e293b" text-anchor="middle">Transformer</text>
+          fill="#1e293b" text-anchor="middle">(ViT-Base)</text>
     <text x="0" y="625" font-family="'Segoe UI', Arial, sans-serif" font-size="12" 
-          fill="#64748b" text-anchor="middle">(ViT-16)</text>
-    <!-- Trophy -->
-    <text x="0" y="90" font-size="24">🥇</text>
+          fill="#64748b" text-anchor="middle">(edited.zip; d.zip: 92.58%)</text>
   </g>
   
   <!-- Bar 2: Derma ViT (91.97%) -->
@@ -117,30 +115,30 @@
           fill="#64748b" text-anchor="middle">(Attention)</text>
   </g>
   
-  <!-- Bar 5: DenseNet201 + Nadam (90.00%) -->
-  <!-- 90.00% → height = (90-85)*33.33 = 166.67px → y = 550-166.67 = 383.33 -->
+  <!-- Bar 5: DenseNet201 + Nadam (89.85%) -->
+  <!-- 89.85% -> height = (89.85-85)*33.33 = 161.6px -> y = 550-161.6 = 388.4 -->
   <g transform="translate(1030, 0)">
-    <rect x="-60" y="383.33" width="120" height="166.67" rx="8" fill="url(#bar5)" filter="url(#shadow)"/>
-    <text x="0" y="367" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="bold" 
-          fill="#667eea" text-anchor="middle">90.00%</text>
+    <rect x="-60" y="388.4" width="120" height="161.6" rx="8" fill="url(#bar5)" filter="url(#shadow)"/>
+    <text x="0" y="372" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="bold" 
+          fill="#667eea" text-anchor="middle">89.85%</text>
     <text x="0" y="585" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="bold" 
           fill="#1e293b" text-anchor="middle">DenseNet201</text>
     <text x="0" y="605" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="bold" 
           fill="#1e293b" text-anchor="middle">+ Nadam</text>
     <text x="0" y="625" font-family="'Segoe UI', Arial, sans-serif" font-size="12" 
-          fill="#64748b" text-anchor="middle">(Optimizer)</text>
+          fill="#64748b" text-anchor="middle">(TF/Keras Val)</text>
   </g>
   
   <!-- Y-axis label -->
   <text x="50" y="350" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="bold" 
         fill="#475569" text-anchor="middle" transform="rotate(-90, 50, 350)">
-    Accuracy (%)
+    Validation Accuracy (%)
   </text>
   
   <!-- Legend -->
   <g transform="translate(150, 660)">
     <text x="0" y="0" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b">
-      <tspan font-weight="bold">Note:</tspan> All models tested on binary classification (Benign vs Malignant) with identical preprocessing
+      <tspan font-weight="bold">Note:</tspan> Validation-split metrics (660 val); PyTorch models use ImageNet crop/norm while TF DenseNet uses preprocess_input.
     </text>
   </g>
 </svg>
