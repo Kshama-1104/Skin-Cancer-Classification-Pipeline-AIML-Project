@@ -2,23 +2,42 @@
 
 All notable changes to this project are documented here.
 
-> **Release Status:** **`v1.0.0 — Initial Research Release`** is the latest official release (`2026-12-04`, [`releases/tag/v1.0.0`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases/tag/v1.0.0)). Retrospective historical releases `v0.2.0` through `v0.7.0` (`2025-11-04` – `2026-02-25` original commits; published retrospectively on `2026-12-04` with `make_latest=false`) document the project's pre-`v1.0.0` research progression in [docs/development/releases.md](docs/development/releases.md) and [HISTORICAL_RELEASE_ROADMAP.md](HISTORICAL_RELEASE_ROADMAP.md). Published releases follow [Semantic Versioning](docs/development/releases.md#3-semantic-versioning-strategy).
+> **Release Status:** **`v1.0.0 — Initial Research Release`** is the latest official stable release (`2026-12-04`, [`releases/tag/v1.0.0`](https://github.com/Kshama-1104/Skin-Cancer-Classification-Pipeline-AIML-Project/releases/tag/v1.0.0)). Retrospective historical milestones (`v0.1.0`–`v0.9.0`, `2025-10-10`–`2026-12-04`) and post-`v1.0.0` engineering pre-releases (`v1.1.0-alpha.1`–`v1.1.0-rc.1`, `2026-12-05`) are documented in [docs/development/releases.md](docs/development/releases.md) and [HISTORICAL_RELEASE_ROADMAP.md](HISTORICAL_RELEASE_ROADMAP.md) with `make_latest=false`. Published releases follow [Semantic Versioning](docs/development/releases.md#3-semantic-versioning-strategy).
 
 ---
 
-## [Unreleased]
+## [v1.1.0-rc.1] - 2026-12-05 *(Pre-Release)*
 
 ### Added
-- Implemented unified `skin_cancer_pipeline` Python package (`pyproject.toml`, structured logging, typed domain exceptions) with three CLI entrypoints (`scc-experiment`, `scc-infer`, `scc-optimize`):
-  - **Experimentation Engine (`skin_cancer_pipeline/experiment/`):** Centralized dataset validation & stratified splitting, training-only augmentations, configurable YAML/JSON experiment management, CNN/ResNet-CBAM/ViT-CBAMTokens/Swin builders, `FocalLoss` & differential LR support, optimizers (`adamw`/`adamax`/`nadam`/`sgd`/`adam`) and schedulers (`cosine`/`onecycle`/`step`), early stopping, safe checkpoint save/restore, precision/recall/F1/accuracy/ROC-AUC/confusion-matrix reporting, SVG visualization & cross-run comparison.
-  - **Model Management & Inference Platform (`skin_cancer_pipeline/inference/`, `models/registry.json`):** Centralized model registry explicitly distinguishing verified PyTorch/TorchScript artifacts from unavailable TensorFlow `.keras` runtimes, shared train/eval/serve preprocessing parity, mandatory pre-load SHA-256 verification (including legacy `server.py` TorchScript verification), strict `weights_only=True` deserialization, CLI prediction, and Flask REST API (`/health`, `/ready`, `/models`, `/predict`).
-  - **Integrated Metaheuristic Optimization System (`skin_cancer_pipeline/optimization/`):** Standalone PSO, GWO, WOA, GA, and HHO optimizers, sequential & adaptive hybrid controllers, 11-parameter deterministic image enhancement, no-reference quality objective `(entropy, contrast, edge)`, multi-algorithm benchmarking, 1D parameter sensitivity sweeps, convergence SVGs, and raw-vs-enhanced classification ablation integration.
 - Added automated `unittest` unit and integration suite under `tests/` (`test_experiment_engine.py`, `test_inference_platform.py`, `test_optimization_system.py`).
 
-### Documentation & Release Engineering
-- Replaced temporary non-SemVer historical tags with annotated semantic version tags (`v0.2.0` through `v0.7.0`) and published retrospective GitHub Releases (`make_latest=false`), keeping `v1.0.0` as the latest stable release.
+### Documentation
+- Updated `README.md`, `CHANGELOG.md`, and `docs/development/releases.md` with `skin_cancer_pipeline` CLI guides (`scc-experiment`, `scc-infer`, `scc-optimize`) and full granular SemVer release history (`v0.1.0` through `v1.1.0-rc.1`).
+
+---
+
+## [v1.1.0-beta.1] - 2026-12-05 *(Pre-Release)*
+
+### Added
+- **Integrated Metaheuristic Optimization System (`skin_cancer_pipeline/optimization/`, `scc-optimize` CLI):** Standalone PSO, GWO, WOA, GA, and HHO optimizers, sequential & adaptive stagnation-aware hybrid controllers, 11-parameter deterministic image enhancement, no-reference quality objective `(entropy, contrast, edge)`, multi-algorithm benchmarking, 1D parameter sensitivity sweeps, convergence SVGs, and raw-vs-enhanced classification ablation integration.
+
+---
+
+## [v1.1.0-alpha.2] - 2026-12-05 *(Pre-Release)*
+
+### Added & Security
+- **Model Management & Inference Platform (`skin_cancer_pipeline/inference/`, `models/registry.json`, `scc-infer` CLI):** Centralized model registry explicitly distinguishing verified PyTorch/TorchScript artifacts from unavailable TensorFlow `.keras` runtimes, shared train/eval/serve preprocessing parity, mandatory pre-load SHA-256 verification (including legacy `server.py` TorchScript verification), strict `weights_only=True` deserialization, CLI prediction, and Flask REST API (`/health`, `/ready`, `/models`, `/predict`).
+
+---
+
+## [v1.1.0-alpha.1] - 2026-12-05 *(Pre-Release)*
+
+### Added
+- **Unified Research Experimentation Engine (`skin_cancer_pipeline/`, `pyproject.toml`, `scc-experiment` CLI):** Core typed exceptions/logging foundation, centralized dataset validation & stratified splitting, training-only augmentations, configurable YAML/JSON experiment management, CNN/ResNet-CBAM/ViT-CBAMTokens/Swin builders, `FocalLoss` & differential LR support, optimizers (`adamw`/`adamax`/`nadam`/`sgd`/`adam`) and schedulers (`cosine`/`onecycle`/`step`), early stopping, safe checkpoint save/restore, precision/recall/F1/accuracy/ROC-AUC/confusion-matrix reporting, and SVG visualization & cross-run comparison.
+
+### Previous Retrospective Release Engineering (`2026-12-04`)
+- Replaced temporary non-SemVer historical tags with annotated semantic version tags (`v0.1.0` through `v0.9.0`) and published retrospective GitHub Releases (`make_latest=false`), keeping `v1.0.0` as the latest stable release.
 - Updated [.github/workflows/release.yml](.github/workflows/release.yml) to skip `scripts/validate_repo.py` with an explicit notice and run fallback `compileall` syntax validation on pre-validator historical tags.
-- Updated [docs/development/releases.md](docs/development/releases.md), [README.md](README.md), [CHANGELOG.md](CHANGELOG.md), and [HISTORICAL_RELEASE_ROADMAP.md](HISTORICAL_RELEASE_ROADMAP.md) to distinguish original historical commit dates from retrospective GitHub Release publication dates.
 
 ---
 
