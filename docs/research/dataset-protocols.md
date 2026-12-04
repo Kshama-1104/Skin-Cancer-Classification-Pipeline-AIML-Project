@@ -1,6 +1,6 @@
 # Dataset Protocols
 
-This repository does not redistribute raw medical images (see [used dataset/.gitkeep](../../used%20dataset/.gitkeep)). All dataset statistics below are verified directly from executed notebook stdout logs and classification report `support` counts.
+This repository does not redistribute raw medical images (see [used dataset/.gitkeep](../../used%20dataset/.gitkeep) and [Dataset Manifest](dataset-manifest.md)). All dataset statistics below are verified directly from executed notebook stdout logs and classification report `support` counts.
 
 ---
 

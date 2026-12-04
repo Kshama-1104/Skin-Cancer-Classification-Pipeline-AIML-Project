@@ -1,6 +1,6 @@
 # Evaluation Guide
 
-All model evaluations in this repository are computed automatically at the end of each training notebook against the **validation split** (`val_loader` / `val_ds`).
+All model evaluations in historical notebooks are computed against the **validation split** (`val_loader` / `val_gen`). For **new independent held-out test evaluations** on prepared `test/<class>/` splits, use [scripts/evaluate_checkpoint.py](../../scripts/evaluate_checkpoint.py) with deterministic preprocessing (`Resize(256) -> CenterCrop(224)`).
 
 ---
 

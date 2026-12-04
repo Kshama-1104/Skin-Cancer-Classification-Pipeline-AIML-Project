@@ -33,6 +33,7 @@ Skin-Cancer-Classification-Pipeline-AIML-Project/
 │   ├── guides/                          # Install, dataset, train, eval, inference, repro
 │   └── research/                        # Methodology, protocols, results, papers, patent
 ├── scripts/
+│   ├── evaluate_checkpoint.py           # Reproducible held-out test/ evaluation CLI
 │   └── validate_repo.py                 # Lightweight repo validator (CI & local)
 ├── assets/                              # SVG visual assets
 ├── 37k dataset train models/            # 6 ViT-B/16 experiments on 36,656-image, 14-class corpus

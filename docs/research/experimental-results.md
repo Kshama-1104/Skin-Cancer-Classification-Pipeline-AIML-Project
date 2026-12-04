@@ -1,6 +1,8 @@
 # Experimental Results & Comparative Evaluation
 
-Every figure below is verified directly from executed notebook outputs (or saved evaluation PNG plots where explicitly stated). **All metrics are validation-set metrics**; no independent held-out test set exists in the current notebooks.
+Every figure below is verified directly from executed notebook outputs (or saved evaluation PNG plots where explicitly stated). **All metrics are validation-set metrics** (`val_loader` / `val_gen`); no independent held-out test set exists in the historical notebooks.
+
+> **Evaluation Integrity Note:** `17` TensorFlow/Keras notebooks in `6 models normal training/` (all except custom CNN) and `5 models with 4 optimizers/` (`DenseNet201-*`, `InceptionV3-*`, `MobileNetV3Large-*`) defined `val_gen = ImageDataGenerator(...)` with stochastic augmentations (`rotation_range`, `zoom_range`, flips, brightness shifts). Do **not** compare those validation numbers directly against clean deterministic test splits or claim any historical metric as held-out test accuracy. For new deterministic test evaluations, use [scripts/evaluate_checkpoint.py](../../scripts/evaluate_checkpoint.py).
 
 ---
 

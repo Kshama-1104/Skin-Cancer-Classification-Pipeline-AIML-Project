@@ -10,6 +10,7 @@ Welcome to the documentation for **Skin Cancer Classification Pipeline**. This d
 - [Research Methodology](research/research-methodology.md) — Controlled experimental design across 5 training tracks
 - [Research Contributions](research/research-contributions.md) — Literature baselines vs. verified project contributions
 - [Dataset Protocols](research/dataset-protocols.md) — Binary (`3,297`) and 14-class (`36,656`) splits, labels, and class distributions
+- [Dataset Manifest](research/dataset-manifest.md) — Availability, provenance, checksums, and external dataset workflow
 - [Experimental Results](research/experimental-results.md) — Complete validated results across all 78 experiment files
 - [Publications](research/publications.md) — Published Springer LNEE book chapter & under-review manuscript
 - [Patent Application](research/patent-application.md) — Patent application scope and status notice

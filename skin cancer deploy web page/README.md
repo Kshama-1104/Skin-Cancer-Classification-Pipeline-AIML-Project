@@ -29,7 +29,7 @@ Open `http://localhost:8000` and upload an image.
 ### Notes
 
 - The server loads the Torch model from `model.pt` on CPU and sets `eval()`.
-- Preprocessing resizes images to 224x224 and performs a simple normalization to [0,1]. Adjust `preprocess_image` and `postprocess_output` in `server.py` to match your training pipeline.
+- `server.py` exposes `GET /health` and `POST /predict`, defaulting to `PREPROCESS_MODE=resize_crop` (`RESIZE_SIZE=256`, `IMAGE_SIZE=224`, ImageNet `MEAN/STD`) to match the PyTorch training/validation pipelines (override `PREPROCESS_MODE=direct_resize` or `RESIZE_SIZE` when needed). Both `server.py` and `export_to_torchscript.py` enforce `torch.load(..., weights_only=True)` without falling back to unrestricted pickle loading.
 
 #### If you see "OrderedDict object is not callable"
 

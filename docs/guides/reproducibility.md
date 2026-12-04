@@ -31,9 +31,9 @@ This guide defines the complete experimental specification required to reproduce
 
 ## 2. Known Reproducibility Gaps
 
-1. **External Data:** `d.zip`, `edited.zip`, and `n.zip` are not hosted in the repository. Exact `edited.zip` generation steps are not documented inside `VIT/vit-94.70%`–`vit-96.06%`.
-2. **Missing Peak-Run Notebook:** `VIT/vit-97.70%/` lacks a training `.ipynb` file (only 4 PNG plots are committed).
-3. **No Held-Out Test Split:** All notebooks evaluate on the `val` split used for checkpoint selection, which can optimistically bias validation accuracy. Future experiments should introduce a strict 3-way `train / val / test` split.
+1. **External Data:** `d.zip`, `edited.zip`, and `n.zip` are not hosted in the repository (see [Dataset Manifest](../research/dataset-manifest.md)). Exact `edited.zip` generation steps are not documented inside `VIT/vit-94.70%`–`vit-96.06%`.
+2. **Missing Peak-Run Notebook:** `VIT/vit-97.70%/` lacks a training `.ipynb` file (only 4 PNG plots were ever committed in `7494be6c`).
+3. **No Held-Out Test Split in Historical Runs:** All `81` notebooks evaluate on `val` splits used for checkpoint selection (`17` TF notebooks also enabled augmentations in `val_gen`). Use `split_dataset.py --test-ratio 0.15` + [scripts/evaluate_checkpoint.py](../../scripts/evaluate_checkpoint.py) for new held-out test evaluations.
 
 ---
 
