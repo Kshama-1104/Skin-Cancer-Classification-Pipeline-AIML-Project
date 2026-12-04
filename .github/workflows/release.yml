@@ -1,4 +1,4 @@
-name: Release Validation & Tag Automation
+name: Release Validation & Idempotent Automation
 
 on:
   push:
@@ -6,25 +6,51 @@ on:
       - "v*"
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "SemVer release tag to validate or ensure (e.g. v1.0.0)"
+        required: true
+        type: string
+      create_release:
+        description: "Create GitHub Release ONLY if none exists for tag (never overwrites existing notes/assets)"
+        required: false
+        default: false
+        type: boolean
+      draft:
+        description: "Create new release as a draft when create_release is true"
+        required: false
+        default: true
+        type: boolean
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: release-${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+  cancel-in-progress: false
 
 jobs:
   validate-release:
     name: Validate Tagged Release & Docs Integrity
     runs-on: ubuntu-latest
 
+    outputs:
+      tag: ${{ steps.resolve_tag.outputs.tag }}
+
     steps:
-      - name: Resolve release tag
+      - name: Resolve and validate SemVer tag
         id: resolve_tag
         env:
           EVENT_NAME: ${{ github.event_name }}
           REF_NAME: ${{ github.ref_name }}
           RELEASE_TAG_EVENT: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
         run: |
           if [ "$EVENT_NAME" = "release" ]; then
             TAG="$RELEASE_TAG_EVENT"
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            TAG="$INPUT_TAG"
           else
             TAG="$REF_NAME"
           fi
@@ -38,7 +64,7 @@ jobs:
       - name: Checkout tagged release
         uses: actions/checkout@v4
         with:
-          ref: ${{ steps.resolve_tag.outputs.tag }}
+          ref: refs/tags/${{ steps.resolve_tag.outputs.tag }}
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -51,23 +77,63 @@ jobs:
       - name: Run repository integrity checks
         run: python scripts/validate_repo.py
 
-      - name: Create GitHub Release for pushed SemVer tag if missing
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+      - name: Audit existing release metadata (read-only)
+        if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.resolve_tag.outputs.tag }}
         run: |
-          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            echo "Release $TAG already exists; skipping automatic creation."
+          gh release view "$TAG" --repo "${{ github.repository }}" \
+            --json tagName,name,isDraft,isPrerelease,assets \
+            --jq '{tag: .tagName, title: .name, draft: .isDraft, prerelease: .isPrerelease, assets: [.assets[].name]}'
+
+  ensure-release:
+    name: Ensure GitHub Release (Opt-In Workflow Dispatch Only)
+    needs: validate-release
+    if: github.event_name == 'workflow_dispatch' && inputs.create_release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout tagged release
+        uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ needs.validate-release.outputs.tag }}
+
+      - name: Reuse existing release or create only when missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.validate-release.outputs.tag }}
+          CREATE_DRAFT: ${{ inputs.draft }}
+        run: |
+          set -euo pipefail
+          if EXISTING_JSON="$(gh release view "$TAG" --repo "${{ github.repository }}" \
+            --json url,name,isDraft,isPrerelease,assets 2>&1)"; then
+            echo "Reusing existing release for tag '$TAG'; preserving custom notes and assets."
+            echo "$EXISTING_JSON"
             exit 0
           fi
+
+          if ! echo "$EXISTING_JSON" | grep -qi "release not found"; then
+            echo "::error::Failed to query release status for '$TAG': $EXISTING_JSON"
+            exit 1
+          fi
+
           PRERELEASE_FLAG=""
           if [[ "$TAG" =~ -(alpha|beta|rc)\.[0-9]+$ ]]; then
             PRERELEASE_FLAG="--prerelease"
           fi
+
+          DRAFT_FLAG=""
+          if [ "$CREATE_DRAFT" = "true" ]; then
+            DRAFT_FLAG="--draft"
+          fi
+
           gh release create "$TAG" \
             --repo "${{ github.repository }}" \
             --title "$TAG" \
             --generate-notes \
             --verify-tag \
+            $DRAFT_FLAG \
             $PRERELEASE_FLAG
