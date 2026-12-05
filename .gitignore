@@ -56,5 +56,11 @@ Desktop.ini
 .env.*
 !.env.example
 
-# Generated local experiment outputs
+# Generated local experiment outputs & runtime DB/artifacts
 outputs/
+*.db
+*.sqlite
+*.sqlite3
+backend_artifacts/
+storage/
+.pytest_cache/
