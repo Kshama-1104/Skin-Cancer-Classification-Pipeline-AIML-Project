@@ -27,6 +27,12 @@ Skin-Cancer-Classification-Pipeline-AIML-Project/
 ├── README.md                            # Primary project landing page
 ├── SECURITY.md                          # Security & clinical disclaimer policy
 ├── requirements.txt                     # Unified root research, validation & inference dependencies
+├── backend/                             # FastAPI AI Platform API, SQLAlchemy 2.x, Alembic & Docker stack
+│   ├── alembic/                         # Normalized schema migrations
+│   ├── app/                             # Auth, API keys, registry, inference, HPO, research, billing & admin
+│   ├── tests/                           # Pytest API, security, migration & inference test suite
+│   ├── Dockerfile                       # Multi-service production container image
+│   └── docker-compose.yml               # PostgreSQL, Redis, FastAPI, Celery worker & Nginx stack
 ├── skin_cancer_pipeline/                # Unified research, inference, & optimization Python package
 │   ├── cli/                             # CLI entrypoints (`experiment`, `infer`, `optimize`)
 │   ├── experiment/                      # Config, data loading/splitting, models, trainer, eval, SVG charts

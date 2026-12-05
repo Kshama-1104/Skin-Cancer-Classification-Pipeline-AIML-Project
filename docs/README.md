@@ -25,6 +25,7 @@ Welcome to the documentation for **Skin Cancer Classification Pipeline**. This d
 - [Training Guide](guides/training.md) — Running each experimental track
 - [Evaluation Guide](guides/evaluation.md) — Interpreting metrics, ROC curves, confusion matrices, and preview CSVs
 - [Inference Guide](guides/inference.md) — TorchScript export, Flask REST servers, and CLI predictors
+- [Platform API Guide](guides/platform-api.md) — FastAPI `/api/v1` SaaS & Research API, API keys, Docker Compose & OpenAPI
 - [Reproducibility Guide](guides/reproducibility.md) — Complete reproduction specification & experiment reporting template
 
 ### For Contributors & Maintainers

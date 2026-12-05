@@ -43,7 +43,18 @@ Coverage across `tests/`:
 
 ---
 
-## 4. Manual Smoke Checks (When Modifying Legacy Inference Scripts)
+## 4. Backend Platform API Test Suite (`backend/tests/`)
+
+Run the FastAPI platform integration suite (authentication, Argon2/JWT, API key lifecycle, verified inference, image enhancement, optimization jobs, research evaluation, rate limits, billing webhooks, admin audit logs, and Alembic migration round-trips):
+
+```bash
+pip install -r backend/requirements.txt
+pytest -v backend/tests
+```
+
+---
+
+## 5. Manual Smoke Checks (When Modifying Legacy Inference Scripts)
 
 When editing [export_to_torchscript.py](../../skin%20cancer%20deploy%20web%20page/export_to_torchscript.py) or [server.py](../../skin%20cancer%20deploy%20web%20page/server.py), install [skin cancer deploy web page/requirements.txt](../../skin%20cancer%20deploy%20web%20page/requirements.txt) in a virtual environment and verify:
 ```bash

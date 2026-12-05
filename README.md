@@ -293,6 +293,7 @@ Legacy deployment utilities (`export_to_torchscript.py`, `server.py`, and `d1/`�
 ```text
 Skin-Cancer-Classification-Pipeline-AIML-Project/
 ├── .github/                           # CI workflow, PR template, and YAML issue templates
+├── backend/                           # FastAPI AI Platform API (/api/v1), Alembic, Docker & Pytest suite
 ├── docs/                              # Architecture, research, guides, & developer docs
 ├── scripts/                           # Lightweight repository validation script
 ├── assets/                            # SVG visual assets
